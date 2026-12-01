@@ -5,6 +5,7 @@ Dark Funk Durcal design · Created at <b>Polaris Sound Lab</b>, Mérida, Yucatá
 
 <p align="center">
 <a href="https://drophlex.github.io/ANDROMEDA/fm1/"><b>🎛 Install it</b></a> &nbsp;·&nbsp;
+<a href="https://drophlex.github.io/ANDROMEDA/fm1/andromeda-fm1-demo.mp4"><b>▶ Watch the demo</b></a> &nbsp;·&nbsp;
 <a href="https://drophlex.github.io/ANDROMEDA/guide/#fm1"><b>✦ Quick guide</b></a> &nbsp;·&nbsp;
 <a href="manual/ANDROMEDA-FM1-Manual-EN-ES.pdf"><b>📘 Manual EN + ES</b></a> &nbsp;·&nbsp;
 <a href="https://www.paypal.com/donate/?business=drophlex%40gmail.com&no_recurring=0&item_name=ANDROMEDA&currency_code=USD"><b>♥ Donate</b></a>

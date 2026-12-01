@@ -1,9 +1,10 @@
 {
-  "what": "Ambient music that writes itself. Choose one of 13 moods and ALIGN builds a whole 4-track piece, always in key; AUTO keeps it growing from your own notes. A three-head SPACE TAPE echo with spring, SKY macros, and visions drawn live from the sound: cymatics, harmonograph, attractor and orrery.",
+  "what": "Ambient music that writes itself. Pick one of 13 moods and ALIGN builds a whole 4-track piece, always in key; AUTO keeps it growing from your own notes. A three-head SPACE TAPE echo with spring, SKY macros with ECLIPSE, and visions drawn live from the sound: cymatics, harmonograph, attractor, orrery",
   "author": "Polaris Sound Lab",
   "kinds": [
     "groove"
   ],
+  "video": "https://drophlex.github.io/ANDROMEDA/fm1/andromeda-fm1-demo.mp4",
   "play": "https://drophlex.github.io/ANDROMEDA/",
   "cheat": "https://github.com/drophlex/ANDROMEDAFM1/blob/main/manual/ANDROMEDA-FM1-Manual-EN.pdf",
   "image": "docs/images/fmhub-card.png",
