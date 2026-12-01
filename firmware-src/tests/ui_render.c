@@ -2268,8 +2268,36 @@ static void al_table(void)
             al_count, al_nst, al_fail, al_lost);
 }
 
+/* ---- FM1_DEMO: the hub video (tests/fm1_demo.inc) */
+#define DM_UI() do { ui_input(); andro_poll(); ui_leds(); ui_draw(); } while (0)
+#define DM_PAL UI_COSMOS_INDEX
+#include "fm1_demo.inc"
+static void demo_script(void)
+{
+    an.mood = 1; an.root = 2; go_title_page("ALIGN"); dm_for(1.0);
+    dm_press(B_OCTUP); transport_req = 1; dm_for(6.0);
+    dm_cap("ALIGN - pick a mood: a whole ambient piece, in key");
+    an.vision = 0; go_title_page("VISION"); dm_for(5.0); dm_press(B_OCTUP); dm_for(4.5);
+    dm_cap("VISION - cymatics and harmonographs drawn by the sound");
+    go_title_page("ALIGN"); dm_turn(EN_K1, 2); dm_for(0.6); dm_press(B_OCTUP); dm_for(5.0);
+    dm_cap("GLASS - music box and frost");
+    go_title_page("SKY"); dm_for(0.5); dm_turn(EN_K3, 12); dm_turn(EN_K1, 8); dm_for(2.5); dm_press(B_OCTUP); dm_for(4.0); dm_press(B_OCTUP); dm_for(1.5);
+    dm_cap("SKY - drift, bloom... and ECLIPSE");
+    go_title_page("SPACE TAPE"); dm_for(0.5); dm_turn(EN_K1, 3); dm_for(2.5); dm_turn(EN_K4, 10); dm_for(3.0);
+    dm_cap("SPACE TAPE - three heads and a spring");
+    go_title_page("AUTO"); dm_for(0.5); dm_turn(EN_K1, 1); dm_for(5.5);
+    dm_cap("AUTO - it keeps growing from your own notes");
+    an.vision = 2; go_title_page("VISION"); dm_for(4.0); dm_press(B_OCTUP); dm_for(4.0);
+    dm_cap("ATTRACTOR - ORRERY");
+    transport_req = 2; dm_for(1.5);
+    dm_cap("Free and open source - made in Merida");
+}
+
+/* ---- end FM1_DEMO */
 int main(int argc, char **argv)
 {
+    if (getenv("FM1_DEMO")) { fm1_demo(getenv("FM1_DEMO"), 3300u); return 0; }
+    if (getenv("FM1_DEMO")) { fm1_demo(getenv("FM1_DEMO"), 4500u); return 0; }
     const char *out = argc > 1 ? argv[1] : "build/ui_new";
     char path[600];
     uint32_t p, s;
