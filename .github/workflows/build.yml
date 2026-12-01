@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 env:
   VERSION: 1.8.2-an2
   IDENTITY: FM-1_905
@@ -80,3 +81,6 @@ jobs:
             ANDROMEDA — an ambient instrument · Dark Funk Durcal design · Polaris Sound Lab
             Download ANDROMEDA-FM1-Installer.html, open it in Chrome or Edge with the FM-1 on USB and press Install.
             Manuals / Manuales (PDF): ANDROMEDA-FM1-Manual-EN.pdf (English), ANDROMEDA-FM1-Manual-EN-ES.pdf (FM-1, English + Español), ANDROMEDA-Manual-Completo-EN-ES.pdf (everything: web, Mac, Ableton and FM-1). Solo español: the -ES.pdf files.
+      - name: The Firmware Hub's signed build of this release ("Built from source", hub.yml)
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh workflow run hub.yml -R "$GITHUB_REPOSITORY" --ref "v${{ env.VERSION }}-r${{ github.run_number }}"
