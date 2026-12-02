@@ -97,4 +97,4 @@ jobs:
           git config user.email "41898+github-actions[bot]@users.noreply.github.com"
           git add pruebas
           git commit -m "ANDROMEDA-FM1: test installer $VERSION (pruebas, built by CI)" || exit 0
-          git push origin HEAD:pruebas || (git pull --rebase --autostash origin pruebas && git push origin HEAD:pruebas)
+          git push origin HEAD:pruebas || (git pull --rebase --autostash -X theirs origin pruebas && git push origin HEAD:pruebas)
