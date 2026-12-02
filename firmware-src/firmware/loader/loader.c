@@ -22,6 +22,11 @@
 #include "fm1_flash.h"
 #include "../bsp/chip/libc.c"
 #include "../bsp/chip/usb.c"
+/* the install screen (Matrix rain + INSTALLING / percentage): src/install_screen.h on src/lcd.c */
+#include "fm1_lcd_hw.h"
+#include "lcd.c"
+#define IS_LCD_FAILED() (fm1_lcd_timeouts != 0u)
+#include "install_screen.h"
 
 static uint32_t ldr_ms(void)   /* monotonic ms; survives the TIMER4 wrap (178.9 s) */
 {
@@ -34,7 +39,7 @@ static uint32_t ldr_ms(void)   /* monotonic ms; survives the TIMER4 wrap (178.9 
     return ms;
 }
 
-static void ldr_poll(void)                          /* USB at ~2 kHz, watchdog */
+static void ldr_poll(void)                          /* USB at ~2 kHz, watchdog, the install screen */
 {
     static uint32_t last;
     uint32_t now = fm1_ticks();
@@ -42,7 +47,34 @@ static void ldr_poll(void)                          /* USB at ~2 kHz, watchdog *
     if (now - last >= 500u * FM1_TICKS_PER_US) {
         last = now;
         usb_poll();
+        is_tick(ldr_ms());                          /* < 1 ms of drawing, then back to USB */
     }
+}
+
+/* the panel as the app left it (or asleep: SCREEN OFF), without SWRESET: wake it, set the pixel format the
+ * screen code needs, then the install screen. A panel that does not answer turns the screen off (is_tick). */
+static void ldr_screen_begin(void)
+{
+    static const uint8_t SEQ[] = {0x3A, 1, 0x55, 0x36, 1, 0x00, 0x21, 0, 0x13, 0, 0x29, 0};
+    uint32_t r, x;
+    fm1_lcd_hw_init();
+    fm1_lcd_timeouts = 0;
+    lcd_cmd(0x11);                                  /* SLPOUT */
+    fm1_wdt_feed();
+    fm1_delay_ms(120);
+    for (r = 0; r < sizeof SEQ; r += 2u + SEQ[r + 1u]) {
+        lcd_cmd(SEQ[r]);
+        for (x = 0; x < SEQ[r + 1u]; x++)
+            lcd_small[x] = SEQ[r + 2u + x];
+        if (SEQ[r + 1u])
+            lcd_data(lcd_small, SEQ[r + 1u]);
+    }
+    lcd_sync();
+    fm1_wdt_feed();
+    if (fm1_lcd_timeouts)
+        return;                                     /* no panel: the update goes on without a screen */
+    is_begin(ldr_ms());
+    is_state(IS_WAIT, 0, 0);
 }
 
 /* ---- ota.c hooks (the SysEx frame hooks are in usb.c) ---- */
@@ -72,7 +104,11 @@ static void ldr_record_clear(void)
 {
     fm1_updata_parm_clear();                        /* CRC 0: the SPL ignores it on a warm reset */
 }
-static void ldr_progress(uint32_t done, uint32_t total) { (void)done; (void)total; ldr_poll(); }
+static void ldr_progress(uint32_t done, uint32_t total)
+{
+    is_state(IS_WRITE, total ? done * 100u / total : 0u, 0);
+    ldr_poll();
+}
 #include "ldr_core.c"
 
 extern uint32_t _bss_start[], _bss_end[];
@@ -81,6 +117,7 @@ void ldr_main(void)
 {
     fm1_wdt_arm(0x0D);                              /* ~8 s, fed by ldr_poll */
     fm1_time_init();
+    ldr_screen_begin();
     usb_start();
     for (;;) {
         ldr_poll();
@@ -92,9 +129,17 @@ void ldr_main(void)
         }
         ota_service();                              /* handshake */
         if (usb.ota_req) {
+            int rc;
             usb.ota_req = 0;
-            if (ldr_session() == 0) {
-                fm1_delay_ms(200);                  /* the "success" reply leaves */
+            is_state(IS_CHECK, 0, 0);
+            rc = ldr_session();
+            if (rc != 0)
+                is_state(IS_FAIL, 0, rc);           /* the host may try again: the loader stays */
+            if (rc == 0) {
+                uint32_t t;
+                is_state(IS_DONE, 100, 0);
+                for (t = ldr_ms(); ldr_ms() - t < 300u;)
+                    ldr_poll();                     /* the "success" reply leaves, the screen says RESTARTING */
                 usb_detach();
                 fm1_delay_ms(30);
                 fm1_core_reset();                   /* the SPL boots the new app */

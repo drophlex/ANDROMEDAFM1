@@ -1,14 +1,14 @@
 name: Build ANDROMEDA for the FM-1
 on:
   push:
-    branches: [main]
+    branches: [main, pruebas]
     paths: ['firmware-src/**', 'tools/**', '.github/workflows/build.yml']
   workflow_dispatch:
 permissions:
   contents: write
   actions: write
 env:
-  VERSION: 1.8.2-an2
+  VERSION: 1.8.2-an3
   IDENTITY: FM-1_905
 jobs:
   firmware:
@@ -55,6 +55,7 @@ jobs:
             firmware-src/build/release-${{ env.VERSION }}/
             firmware-src/build/ui_new/sheet_COSMOS.png
       - name: Keep the installer in the repository (for the web link)
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898+github-actions[bot]@users.noreply.github.com"
@@ -62,8 +63,10 @@ jobs:
           git commit -m "Installer ANDROMEDA $VERSION for the FM-1 (built by CI)" || exit 0
           git push
       - name: One package under a fixed name (The Firmware Hub updates players in place)
+        if: github.ref == 'refs/heads/main'
         run: cp "install/ANDROMEDA-FM1-${{ env.VERSION }}.fwsc" ANDROMEDA-FM1.fwsc
       - name: Release
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.VERSION }}-r${{ github.run_number }}
@@ -82,5 +85,16 @@ jobs:
             Download ANDROMEDA-FM1-Installer.html, open it in Chrome or Edge with the FM-1 on USB and press Install.
             Manuals / Manuales (PDF): ANDROMEDA-FM1-Manual-EN.pdf (English), ANDROMEDA-FM1-Manual-EN-ES.pdf (FM-1, English + Español), ANDROMEDA-Manual-Completo-EN-ES.pdf (everything: web, Mac, Ableton and FM-1). Solo español: the -ES.pdf files.
       - name: The Firmware Hub's signed build of this release ("Built from source", hub.yml)
+        if: github.ref == 'refs/heads/main'
         env: { GH_TOKEN: '${{ github.token }}' }
         run: gh workflow run hub.yml -R "$GITHUB_REPOSITORY" --ref "v${{ env.VERSION }}-r${{ github.run_number }}"
+      - name: "A test build on the pruebas branch (pruebas/ - no release, the Firmware Hub does not see it)"
+        if: github.ref == 'refs/heads/pruebas'
+        run: |
+          mkdir -p pruebas
+          cp "install/ANDROMEDA-FM1-Installer.html" "pruebas/ANDROMEDA-FM1-Installer-PRUEBA.html"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add pruebas
+          git commit -m "ANDROMEDA-FM1: test installer $VERSION (pruebas, built by CI)" || exit 0
+          git push origin HEAD:pruebas || (git pull --rebase --autostash -X theirs origin pruebas && git push origin HEAD:pruebas)
