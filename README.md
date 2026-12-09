@@ -15,6 +15,10 @@ Dark Funk Durcal design · Created at <b>Polaris Sound Lab</b>, Mérida, Yucatá
 
 **English** · [Español](#español)
 
+> **★ Like it? Rate it on [The Firmware Hub](https://thefirmwarehub.com/firmware/andromeda/)** – one click, and it helps other FM-1 players find it. Its native Vibe is in the **VIBE Box Challenge**: [vote 19–26 December](https://thefirmwarehub.com/lab/#contest).
+>
+> **★ ¿Te gusta? Califícalo en [The Firmware Hub](https://thefirmwarehub.com/firmware/andromeda/)** – un clic, y ayuda a que otros lo encuentren. Su versión Vibe participa en el **VIBE Box Challenge**: [vota del 19 al 26 de diciembre](https://thefirmwarehub.com/lab/#contest).
+
 ## ⚡ Quick guide
 
 1. **Connect** the FM-1 (battery charged) to a computer with a USB-C **data** cable. Open **[the installer](https://drophlex.github.io/ANDROMEDA/fm1/)** in **Chrome or Edge**.
