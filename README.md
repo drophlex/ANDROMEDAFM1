@@ -8,7 +8,7 @@ Dark Funk Durcal design · Created at <b>Polaris Sound Lab</b>, Mérida, Yucatá
 <a href="https://drophlex.github.io/ANDROMEDA/fm1/andromeda-fm1-demo.mp4"><b>▶ Watch the demo</b></a> &nbsp;·&nbsp;
 <a href="https://drophlex.github.io/ANDROMEDA/guide/#fm1"><b>✦ Quick guide</b></a> &nbsp;·&nbsp;
 <a href="manual/ANDROMEDA-FM1-Manual-EN-ES.pdf"><b>📘 Manual EN + ES</b></a> &nbsp;·&nbsp;
-<a href="https://www.paypal.com/donate/?business=drophlex%40gmail.com&no_recurring=0&item_name=ANDROMEDA&currency_code=USD"><b>♥ Donate</b></a>
+<a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=drophlex%40gmail.com&item_name=Support%20ANDROMEDA&currency_code=USD&no_shipping=1"><b>♥ Donate</b></a>
 </p>
 
 <p align="center"><img src="docs/images/fm1_pages.png" width="760" alt="ANDROMEDA on the FM-1: ALIGN, AUTO, KEYS, SKY, SPACE TAPE, VISION"></p>
@@ -32,7 +32,7 @@ Dark Funk Durcal design · Created at <b>Polaris Sound Lab</b>, Mérida, Yucatá
 | 📘 **Manual** | FM-1: [English](manual/ANDROMEDA-FM1-Manual-EN.pdf) · [English + Español](manual/ANDROMEDA-FM1-Manual-EN-ES.pdf) · [Solo español](manual/ANDROMEDA-FM1-Manual-ES.pdf) — from installing to every page, with pictures |
 | 📚 **Complete manual** | web, Mac, Ableton **and** FM-1: [English + Español](manual/ANDROMEDA-Manual-Completo-EN-ES.pdf) · [Solo español](manual/ANDROMEDA-Manual-Completo-ES.pdf) |
 | 🌐 **Web, Mac app, Ableton plug-in** | the same instrument on a computer: [drophlex.github.io/ANDROMEDA](https://drophlex.github.io/ANDROMEDA/) · [source](https://github.com/drophlex/ANDROMEDA) |
-| ♥ **Free & open source** | GPL-3.0. If it brings you good moments: [donate with PayPal](https://www.paypal.com/donate/?business=drophlex%40gmail.com&no_recurring=0&item_name=ANDROMEDA&currency_code=USD) |
+| ♥ **Free & open source** | GPL-3.0. If it brings you good moments: [donate with PayPal](https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=drophlex%40gmail.com&item_name=Support%20ANDROMEDA&currency_code=USD&no_shipping=1) |
 
 ## What it does
 
@@ -89,4 +89,4 @@ conectado por un cable USB-C de **datos**, presiona **Install**, permite el MIDI
 El [manual](manual/ANDROMEDA-FM1-Manual-ES.pdf) trae cada paso con imágenes.
 
 
-**Gratis y de código abierto** (GPL-3.0). Si te gusta, puedes apoyarlo: [♥ donar con PayPal](https://www.paypal.com/donate/?business=drophlex%40gmail.com&no_recurring=0&item_name=ANDROMEDA&currency_code=USD).
+**Gratis y de código abierto** (GPL-3.0). Si te gusta, puedes apoyarlo: [♥ donar con PayPal](https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=drophlex%40gmail.com&item_name=Support%20ANDROMEDA&currency_code=USD&no_shipping=1).
