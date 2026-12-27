@@ -15,6 +15,9 @@ typedef struct {
     uint32_t inc[7], dt[7];                                  /* cloud: a grain's pitch and pace */
     int32_t air, lp, b1, b2;                                 /* noise: its burst, filters */
     uint32_t rnd, sub, slow;
+    uint32_t was;                                            /* the pitch it last had */
+    int32_t out;                                             /* a voice taken for another note: blocks left of the old one */
+    int32_t bl, bs, tone;                                    /* how open the note is (q15) and its pace; its own shade of light */
     int8_t dr[8];                                            /* each partial's own drift, -127..127 */
 } sky_v_t;
 typedef struct { sky_v_t v[NVOICE]; } sky_mem_t;
@@ -54,14 +57,18 @@ static void sky_note_on(track_t *t, voice_t *v)
     if (!s->rnd) s->rnd = 0x1234567u + v->age * 7919u;
     for (k = 0; k < 8u; k++) s->dr[k] = (int8_t)(sky_bi(s) >> 8);
     s->slow = sky_rnd(s) << 8;
+    /* no two notes of a chord open together: each takes its own time (sustained 0.2 .. 1.9 s, struck 6 .. 26 ms: felt, not metal) */
+    if (!v->env_out) s->bl = s->out = 0;
+    else if (q->kind != 1u && q->fam < 2u) s->out = 40;     /* (still sounding: the old note goes first, 29 ms, then this one opens) */
+    s->bs = q->kind == 1u ? 32767 * 7 / (int32_t)(58u + sky_rnd(s) % 190u) : q->fam >= 2u ? 32767 * 7 / (int32_t)(300u + sky_rnd(s) % 500u) : 32767 / (int32_t)(280u + sky_rnd(s) % 2300u) + 1;
+    s->tone = q->kind == 1u ? sky_bi(s) >> 5 : sky_bi(s) >> 4;                 /* +-4 steps, sustained +-8 */
     if (q->kind == 1u) {
         int32_t bq = clamp(p[P_E2] * (115 + v->vel * 192 / 127) * 4 / 5 * 16 / 127, 0, 16 * 256 + 255);
         for (k = 0; k < 6u; k++) {
             int32_t lv = SKY_BR[k][bq >> 8], hv = SKY_BR[k][(bq >> 8) + 1];
             lv += ((hv - lv) * (bq & 255)) >> 8;
             s->e[k] = (int32_t)(((uint32_t)SKY_LV[q->set][k] * (uint32_t)(lv > 65535 ? 65535 : lv)) >> 15) << 8;   /* q23 */
-            s->ph[k] = 0;
-            s->a[k] = 0;
+            if (!v->env_out) { s->ph[k] = 0; s->a[k] = 0; }   /* (taken while it rings: from where it is, no click) */
             s->t[k] = 0x80000000u - (k * 0x0C000000u);   /* the pair starts together */
         }
         s->air = (26 + p[P_E4]) * (50 + v->vel * 78 / 127) * 2;
@@ -81,7 +88,7 @@ static __attribute__((noinline)) void sky_sines(track_t *t, voice_t *v, const sk
     const int16_t *p = t->p;
     uint32_t k, i, np = q->kind == 1u ? 6u : 7u, set = q->kind == 1u ? q->set : q->kind == 2u ? 10u + q->set : q->kind == 3u ? 16u + q->set : 20u;
     /* a partial's distance above the light, in cutoff steps q8 (C4 = 43.8 steps; the light follows the keys by 0.4) */
-    int32_t u = 11213 + ((p16 - 960) * 11) - (p[P_E1] << 8) - m->cutoff - ((m->envq15 * p[P_E6]) >> 8), tilt = 9830 + p[P_E2] * 160, lv = 20000, decay = 0;
+    int32_t u = 11213 + ((p16 - 960) * 11) - (p[P_E1] << 8) - m->cutoff - ((m->envq15 * p[P_E6]) >> 8) - s->tone + (q->kind == 1u ? 0 : (32767 - s->bl) / 9), tilt = 9830 + p[P_E2] * 160, lv = 20000, decay = 0;
     if (q->kind == 1u) {                                     /* DEC: how long the first one rings at C4; lower notes ring longer */
         uint32_t ms10 = TIME_MS_X10[p[P_DEC] & 127], f = pitch_inc(clamp(960 - (p16 - 960) * 35 / 100, 0, 2047)) / (pitch_inc(960) >> 8);
         ms10 = ms10 * (f > 1024u ? 1024u : f < 64u ? 64u : f) >> 8;
@@ -160,9 +167,15 @@ static __attribute__((noinline)) void sky_oscs(track_t *t, voice_t *v, const sky
     uint32_t k, i, w1 = q->w1, w2 = q->w2, in[3], ph[3], pw, ps = s->sub, si = inc >> 1;
     int32_t c1 = v->s[0], c2 = v->s[1], c3 = v->s[4], c4 = v->s[5], sl = sine_i(s->slow), sub = p[P_E7] * (q->fam == 2u ? 330 : 150), nz = p[P_E4] * (q->fam == 1u ? 110 : 60);
     int32_t m2 = q->n < 2u ? 0 : (q->mix * 206) + (q->n == 3u ? 4000 : 0), m1 = q->n == 3u ? 14500 : 26000, m3 = q->n == 3u ? 12000 : 0, b1 = s->b1, b2 = s->b2;
-    int32_t cut = (p[P_E1] << 8) + ((p16 - 960) * 7) + m->cutoff + ((m->envq15 * p[P_E6]) >> 8) + ((sl * p[P_E3]) >> 11), dv = q->drive * 3;
+    int32_t cut = (p[P_E1] << 8) + ((p16 - 960) * 7) + m->cutoff + ((m->envq15 * p[P_E6]) >> 8) + ((sl * p[P_E3]) >> 11) + s->tone - (q->fam >= 2u ? 0 : (32767 - s->bl) / 7), dv = q->drive * 3;
     tsvf_t f1, f2, fn;
     if (q->n == 3u) m2 = m2 * 5 / 8;
+    if (q->fam != 2u && q->n > 1u) {                         /* the oscillators come and go against each other: the colour never stands still */
+        int32_t w = p[P_E3] * 150;                           /* (DRIFT) */
+        m1 -= mulq15(m1, mulq15(w, 16384 + (sine_i(s->slow * 2u + 0x30000000u) >> 1)));
+        if (m2) m2 += mulq15(m2, mulq15(w, sine_i(s->slow * 3u + 0x90000000u)));
+        if (m3) m3 -= mulq15(m3, mulq15(w, 16384 + (sine_i(s->slow * 5u) >> 1)));
+    }
     if (q->vib) {                                            /* leads: a vibrato that comes in slowly */
         s->air += s->air < 32000 ? 24 : 0;
         s->dt[0] += 15892000u;                               /* 5.1 Hz */
@@ -202,7 +215,24 @@ static void sky_render(track_t *t, voice_t *v, int32_t *out, uint32_t n, const v
     uint32_t i, inc = q->oct < 0 ? m->inc >> -q->oct : m->inc << q->oct;
     if (tn) inc = sky_ct(inc, tn);
     s->slow += 170000u + (uint32_t)(s->dr[7] + 127) * 1500u;   /* 0.05 .. 0.17 Hz */
-    if (t->p[P_E3]) inc = sky_ct(inc, mulq15(sine_i(s->slow), t->p[P_E3] * 60 / 127));   /* DRIFT: like an old tape */
+    if (t->p[P_E3]) {                                        /* DRIFT: an old tape: slow, and a little less slow, +-9 cents at half way */
+        int32_t dp = t->p[P_E3] * (24 + t->p[P_E3]) / 64;    /* tenths of a cent */
+        inc = sky_ct(inc, mulq15(sine_i(s->slow), dp) + mulq15(sine_i(s->slow * 7u + 0x50000000u), dp / 3));
+    }
+    if (s->out) {
+        uint32_t d = inc > s->was ? inc - s->was : s->was - inc;
+        if (s->out == 40 && d < (inc >> 6)) s->out = 0;      /* the same note again (a chord's common tone): it just goes on */
+        else {
+            inc = s->was;
+            g = g * --s->out / 40;
+            if (!s->out) { s->bl = 0; s->a[0] = s->a[1] = s->a[2] = s->a[3] = s->a[4] = s->a[5] = s->a[6] = 0; }
+        }
+    }
+    s->was = inc;
+    if (!s->out) s->bl += mulq15(32767 - s->bl, s->bs > 32767 ? 32767 : s->bs) + 1;
+    if (s->bl > 32767) s->bl = 32767;
+    if (s->bl < 0) s->bl = 0;
+    g = mulq15(g, q->kind == 1u ? s->bl : 1200 + mulq15(31567, s->bl));
     if (q->kind) sky_sines(t, v, q, s, acc, n, inc, p16, m);
     else sky_oscs(t, v, q, s, acc, n, inc, p16, m);
     for (i = 0; i < n; i++)

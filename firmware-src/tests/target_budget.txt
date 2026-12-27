@@ -11,10 +11,10 @@ trio_render 341
 trio_pass 175
 wheel_render 267
 wheel_block 86
-sky_sines 592
-sky_oscs 292
-sky_render 29
-sky_note_on 83
+sky_sines 557
+sky_oscs 303
+sky_render 135
+sky_note_on 84
 grain_render 1723
 grain_block 137
 phys_render 61

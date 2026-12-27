@@ -53,19 +53,19 @@ typedef struct {
 } an_mood_t;
 static const an_mood_t AN_MOODS[] = {
     /* name      what it is                        bpm      scl beat       prog              T1       bass        pad         lead               tape wow tuning */
-    {"DRIFT",   "FLOATING CLOUDS",          56,  66,  9, BEAT_NONE,  {0, 3, 0, 3}, 11, 0,  ENGI_SKY, 46, 0,  ENGI_SKY, 0, 0,  ENGI_SKY, 24, 0, LD_SPARSE, 10, 50, 1},
-    {"TIDAL",   "WARM SOFT PULSE",          62,  74,  3, BEAT_SLOW,  {0, 3, 0, 3}, 10, 1,  ENGI_SKY, 47, 0,  ENGI_SKY, 3, 0,  ENGI_SKY, 31, 0, LD_SPARSE, 9, 40, 4},
-    {"HAZE",    "A TUNE BEHIND A WALL",     70,  84,  1, BEAT_SOFT,  {0, 5, 3, 5}, 10, 0,  ENGI_SKY, 49, 0,  ENGI_SKY, 8, 0,  ENGI_SKY, 30, 0, LD_ARP, 5, 60, 4},
-    {"GLASS",   "GLASS, BREATHING",         60,  76,  1, BEAT_NONE,  {0, 2, 0, 2}, 11, 1,  ENGI_SKY, 46, 0,  ENGI_SKY, 17, 0,  ENGI_SKY, 25, 0, LD_BOX, 11, 30, 1},
-    {"PULSE",   "TWO CHORDS, FOR HOURS",    82,  96,  3, BEAT_SLOW,  {0, 3, 0, 5}, 10, 2,  ENGI_SKY, 50, 0,  ENGI_SKY, 7, 0,  ENGI_SKY, 28, 0, LD_ARP, 4, 36, 0},
+    {"DRIFT",   "FLOATING CLOUDS",          56,  66,  9, BEAT_NONE,  {0, 3, 0, 3}, 11, 0,  ENGI_SKY, 46, 0,  ENGI_SKY, 0, 0,  ENGI_SKY, 24, 0, LD_SPARSE, 4, 50, 1},
+    {"TIDAL",   "WARM SOFT PULSE",          62,  74,  3, BEAT_SLOW,  {0, 3, 0, 3}, 10, 1,  ENGI_SKY, 47, 0,  ENGI_SKY, 3, 0,  ENGI_SKY, 55, 0, LD_SPARSE, 3, 40, 4},
+    {"HAZE",    "A TUNE BEHIND A WALL",     70,  84,  1, BEAT_SOFT,  {0, 5, 3, 5}, 10, 0,  ENGI_SKY, 49, 0,  ENGI_SKY, 8, 0,  ENGI_SKY, 56, 0, LD_ARP, 3, 60, 4},
+    {"GLASS",   "GLASS, BREATHING",         60,  76,  1, BEAT_NONE,  {0, 2, 0, 2}, 11, 1,  ENGI_SKY, 46, 0,  ENGI_SKY, 17, 0,  ENGI_SKY, 25, 0, LD_BOX, 4, 30, 1},
+    {"PULSE",   "TWO CHORDS, FOR HOURS",    82,  96,  3, BEAT_SLOW,  {0, 3, 0, 5}, 10, 2,  ENGI_SKY, 50, 0,  ENGI_SKY, 7, 0,  ENGI_SKY, 59, 0, LD_ARP, 4, 36, 0},
     {"RUST",    "MACHINES LEFT ON",    58,  72,  8, BEAT_CLANK, {0, 1, 0, 1}, 10, 3,  ENGI_SKY, 51, 0,  ENGI_SKY, 35, 0,  ENGI_SKY, 29, 0, LD_SPARSE, 12, 64, 5},
-    {"BREATH",  "CHOIRS, SIGHS",            52,  64,  2, BEAT_NONE,  {0, 5, 0, 5}, 11, 0,  ENGI_SKY, 46, 0,  ENGI_SKY, 10, 0,  ENGI_SKY, 27, 0, LD_SPARSE, 10, 54, 1},
-    {"LULLABY", "SMALL, A BIT WORN",        68,  82,  1, BEAT_NONE,  {0, 3, 1, 3}, 11, 1,  ENGI_SKY, 49, 0,  ENGI_SKY, 5, 0,  ENGI_SKY, 58, 0, LD_MELODY, 5, 70, 4},
-    {"ORBIT",   "NEVER LINES UP",           78,  92,  3, BEAT_TICK,  {0, 0, 3, 3}, 10, 2,  ENGI_SKY, 47, 0,  ENGI_SKY, 16, 0,  ENGI_SKY, 28, 0, LD_ARP, 4, 30, 3},
-    {"ABYSS",   "DEEP AND SLOW",            46,  58,  8, BEAT_NONE,  {0, 1, 0, -1}, 11, 0,  ENGI_SKY, 48, 0,  ENGI_SKY, 9, 0,  ENGI_SKY, 26, 0, LD_SPARSE, 12, 60, 2},
-    {"CHROME",  "COLD BOWED METAL",         54,  68, 13, BEAT_NONE,  {0, -1, 0, -1}, 11, 3,  ENGI_SKY, 48, 0,  ENGI_SKY, 36, 0,  ENGI_SKY, 32, 0, LD_SPARSE, 11, 50, 3},
-    {"DAWN",    "SUNRISE",                  62,  76,  9, BEAT_SOFT,  {0, 1, 0, 1}, 10, 1,  ENGI_SKY, 46, 0,  ENGI_SKY, 1, 0,  ENGI_SKY, 24, 0, LD_ARP, 9, 40, 1},
-    {"STATIC",  "FIREFLIES AND RADIO",      56,  70, 13, BEAT_NONE,  {0, 2, 0, 2}, 11, 1,  ENGI_SKY, 51, 0,  ENGI_SKY, 40, 0,  ENGI_SKY, 33, 0, LD_SPARSE, 11, 70, 2},
+    {"BREATH",  "CHOIRS, SIGHS",            52,  64,  2, BEAT_NONE,  {0, 5, 0, 5}, 11, 0,  ENGI_SKY, 46, 0,  ENGI_SKY, 10, 0,  ENGI_SKY, 27, 0, LD_SPARSE, 4, 54, 1},
+    {"LULLABY", "SMALL, A BIT WORN",        68,  82,  1, BEAT_NONE,  {0, 3, 1, 3}, 11, 1,  ENGI_SKY, 49, 0,  ENGI_SKY, 5, 0,  ENGI_SKY, 30, 0, LD_MELODY, 5, 70, 4},
+    {"ORBIT",   "NEVER LINES UP",           78,  92,  3, BEAT_TICK,  {0, 0, 3, 3}, 10, 2,  ENGI_SKY, 47, 0,  ENGI_SKY, 16, 0,  ENGI_SKY, 27, 0, LD_ARP, 4, 30, 3},
+    {"ABYSS",   "DEEP AND SLOW",            46,  58,  8, BEAT_NONE,  {0, 1, 0, -1}, 11, 0,  ENGI_SKY, 48, 0,  ENGI_SKY, 9, 0,  ENGI_SKY, 26, 0, LD_SPARSE, 4, 60, 2},
+    {"CHROME",  "COLD BOWED METAL",         54,  68, 13, BEAT_NONE,  {0, -1, 0, -1}, 11, 3,  ENGI_SKY, 48, 0,  ENGI_SKY, 36, 0,  ENGI_SKY, 32, 0, LD_SPARSE, 4, 50, 3},
+    {"DAWN",    "SUNRISE",                  62,  76,  9, BEAT_SOFT,  {0, 1, 0, 1}, 10, 1,  ENGI_SKY, 46, 0,  ENGI_SKY, 1, 0,  ENGI_SKY, 58, 0, LD_ARP, 3, 40, 1},
+    {"STATIC",  "FIREFLIES AND RADIO",      56,  70, 13, BEAT_NONE,  {0, 2, 0, 2}, 11, 1,  ENGI_SKY, 51, 0,  ENGI_SKY, 40, 0,  ENGI_SKY, 33, 0, LD_SPARSE, 4, 70, 2},
 };
 #define AN_NMOODS (sizeof AN_MOODS / sizeof AN_MOODS[0])
 static const char *const AN_NOTE[12] = {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"};
@@ -200,6 +200,7 @@ static void an_hit(step_t *s, uint32_t lane, uint32_t chance)
     if (chance < 100u && s->hit == (1u << lane))
         step_set_chance(s, chance);
 }
+static void an_human(step_t *s, int32_t lo, int32_t hi) { step_set_nudge(s, lo + (int32_t)an_pick((uint32_t)(hi - lo + 1))); }
 /* T1: a soft beat (16 steps), or a texture (long notes, one a bar) */
 static void an_beat(track_t *t, const an_mood_t *m)
 {
@@ -255,68 +256,121 @@ static void an_beat(track_t *t, const an_mood_t *m)
         }
         if (s->time == ST_NOTE && an_chance(c / 10u))
             step_set_chance(s, 60u + an_pick(30));
+        if (s->time == ST_NOTE && k) { an_human(s, -1, 2); s->vel = (uint8_t)(62u + an_pick(36)); }
     }
+    t->p[P_SQNT] = 0;
 }
-/* T2: the bass, 1/8, four bars: the chord's root on the bar, held; now and then the fifth */
+/* how the parts are written: like something found on an old tape. The chords are open and lead into each other (a voice moves to the
+ * nearest note of the next chord, the common ones stay), two bars each in most moods; the bass is a held drone under them; the
+ * lead is a short figure with a lot of air round it, or a small ring of notes whose length never meets the bar. Nothing sits
+ * exactly on the grid (nudge), nothing repeats at the same strength. */
+static uint32_t an_deg_n(void)                       /* the scale's degrees in an octave */
+{
+    uint32_t m = SCALE_MASK[an.scale], n = 0;
+    for (; m; m >>= 1) n += m & 1u;
+    return n < 5u ? 7u : n;
+}
+static uint32_t an_long(void) { return an.mood % AN_NMOODS != 4u && an.mood % AN_NMOODS != 8u; }   /* two bars a chord (PULSE, ORBIT: one) */
+/* T2: the chord's root, held; now and then it leans on the fifth, or an octave, before the next one */
 static void an_bass(track_t *t)
 {
-    uint32_t b, k;
-    an_clear(t, 32, 1);
-    for (b = 0; b < 4u; b++) {
-        int32_t d = an.prog[b];
-        an_put(&t->step[b * 8u], an_note(d, 36), 100);
-        an_hold(t, b * 8u, an.chaos > 55u ? 4u : 6u);
-        if (an_chance(25u + an.chaos / 3u)) {
-            k = b * 8u + 6u - (an_chance(50) ? 2u : 0u);
-            an_put(&t->step[k], an_note(d + (an_chance(60) ? 4 : 0), 36), 84);
-            an_hold(t, k, 2);
+    uint32_t b, len = an_long() ? 8u : 4u;           /* in 1/4: a chord's length */
+    an_clear(t, 32, 0);
+    for (b = 0; b * len < 32u; b++) {
+        int32_t d = an.prog[b & 3u];
+        uint32_t k = b * len, lean = an_chance(12u + an.chaos / 3u) ? 2u : 0u;
+        an_put(&t->step[k], an_note(d, 36), 88u + an_pick(12));
+        an_hold(t, k, len - lean);
+        if (lean) {
+            an_put(&t->step[k + len - lean], an_note(d + (an_chance(70) ? 4 : (int32_t)an_deg_n()), 36), 66u + an_pick(10));
+            an_hold(t, k + len - lean, lean);
         }
     }
+    t->p[P_SQNT] = 0;
 }
-/* T3: the pad, a chord a bar (1/1, four steps), POLY */
+/* T3: the pad, 1/1: open voicings, the voices led */
 static void an_pad(track_t *t)
 {
-    uint32_t b;
-    an_clear(t, 4, 7);
+    uint32_t b, j, c, n = an.chaos > 70u ? 4u : 3u, dn = an_deg_n(), hold = an_long() ? 2u : 1u;
+    int32_t was[4] = {0};
+    an_clear(t, 4u * hold, 7);
     for (b = 0; b < 4u; b++) {
-        step_t *s = &t->step[b];
-        int32_t d = an.prog[b];
+        step_t *s = &t->step[b * hold];
+        int32_t d = an.prog[b], third = dn == 7u ? 2 : 1, fifth = dn == 7u ? 4 : 3;
+        int32_t tone[5] = {d, d + fifth, d + third, d + 1, d + (int32_t)dn - 1};   /* root, fifth, third, ninth, seventh */
+        int32_t now[4], pool = an.chaos > 60u ? 5 : 4;
+        if (an_note(d + 1, 48) - an_note(d, 48) < 2u) tone[3] = tone[4];   /* (a ninth a semitone above the root grates: the seventh) */
+        if (!b) {                                    /* root, fifth, then the ninth against the tenth: a chord with air in it */
+            now[0] = d + (an_chance(50) ? 0 : fifth); now[1] = tone[3] + (tone[3] == tone[4] ? 0 : (int32_t)dn); now[2] = d + (int32_t)dn + third; now[3] = d + (int32_t)dn + fifth;
+        } else {
+            uint32_t used = 0;
+            for (j = 0; j < n; j++) {
+                int32_t bd = 99, bn = was[j], bc = 0;
+                for (c = 0; c < (uint32_t)pool; c++) {
+                    int32_t o, q, e;
+                    if ((used >> c) & 1u || (c >= 3u && j != 1u)) continue;
+                    for (o = -2; o <= 4; o++) {
+                        q = tone[c] + o * (int32_t)dn;
+                        e = q > was[j] ? q - was[j] : was[j] - q;
+                        if (e < bd) { bd = e; bn = q; bc = (int32_t)c; }
+                    }
+                }
+                now[j] = bn;
+                used |= 1u << bc;
+            }
+        }
         s->time = ST_NOTE;
-        s->note[0] = (uint8_t)an_note(d, 48);
-        s->note[1] = (uint8_t)an_note(d + 2, 48);
-        s->note[2] = (uint8_t)an_note(d + 4, 48);
-        s->n = 3;
-        if (an.chaos > 40u) { s->note[3] = (uint8_t)an_note(d + (an.chaos > 70u ? 8 : 6), 48); s->n = 4; }
-        s->vel = 88;
+        for (j = 0; j < n; j++) { s->note[j] = (uint8_t)an_note(now[j], 48); was[j] = now[j]; }
+        s->n = (uint8_t)n;
+        s->vel = (uint8_t)(80u + an_pick(14));
+        an_hold(t, b * hold, hold);
     }
     t->p[P_VOICE] = V_POLY;
 }
-/* T4: bells or a melody, 1/8, four bars, the chord of each bar under it */
+/* T4 */
 static int32_t an_chord_tone(int32_t bar, uint32_t pick) { return an.prog[bar & 3] + (int32_t)(pick % 3u) * 2; }
 static void an_lead(track_t *t, uint32_t kind)
 {
-    uint32_t k, prev = 4;
-    an_clear(t, 32, 1);
-    for (k = 0; k < 32u; k++) {
-        int32_t bar = (int32_t)(k / 8u), d;
-        uint32_t pos = k & 7u, on;
-        switch (kind) {
-        case LD_ARP: on = an_chance(pos & 1u ? 55u + an.chaos / 4u : 92u); d = an_chord_tone(bar, pos + an_pick(2)) + (pos >= 4u ? 7 : 0); break;
-        case LD_BOX: on = an_chance(pos & 1u ? 45u : 80u); d = an_chord_tone(bar, pos * 2u + 1u) + 7 + (an_chance(25) ? 7 : 0); break;
-        case LD_MELODY:
-            on = pos == 0u || an_chance(pos & 1u ? 18u + an.chaos / 5u : 45u);
-            d = pos == 0u || pos == 4u ? an_chord_tone(bar, an_pick(3)) + 7 : (int32_t)prev + (int32_t)an_pick(5) - 2;
-            break;
-        default: on = (pos == 0u && an_chance(80)) || an_chance(8u + an.chaos / 8u); d = an_chord_tone(bar, an_pick(3)) + 7; break;
+    uint32_t k, i;
+    int32_t dn = (int32_t)an_deg_n();
+    if (kind == LD_ARP || kind == LD_BOX) {          /* a ring of a few notes, 1/8: 10, 14, 22 or 26 steps, over any bar */
+        static const uint8_t RING[4] = {14, 22, 10, 26};
+        uint32_t len = RING[an_pick(kind == LD_BOX ? 4 : 2)], n = 3u + an_pick(3);
+        int32_t set[6], base = kind == LD_BOX ? dn + 2 : 2;
+        an_clear(t, len, 1);
+        for (i = 0; i < n; i++) set[i] = base + (int32_t)(i * 2u) - (an_chance(40) ? 1 : 0);   /* (what the chords have in common, more or less) */
+        for (k = 0, i = 0; k < len; k += an_chance(30) ? 3u : an_chance(25) ? 1u : 2u) {
+            if (an_chance(22) && k) continue;
+            i = (i + (an_chance(70) ? 1u : 2u)) % n;
+            an_put(&t->step[k], an_note(set[i], 48), k ? 44u + an_pick(38) : 88u);
+            an_human(&t->step[k], -2, 3);
+            an_hold(t, k, 3);
         }
-        if (!on)
-            continue;
-        d = d < 2 ? 2 : d > 16 ? 16 : d;
-        prev = (uint32_t)d;
-        an_put(&t->step[k], an_note(d, 48), pos == 0u ? 100 : 76u + an_pick(16));
-        if (kind == LD_MELODY || kind == LD_SPARSE)
-            an_hold(t, k, kind == LD_SPARSE ? 6u : 2u);
+    } else {                                         /* a figure of three to five long notes, silence, and the figure again with another end */
+        uint32_t n = 3u + an_pick(kind == LD_MELODY ? 3 : 2);
+        int32_t fig[6], at[6], x = an_chord_tone(0, an_pick(3)) + (an_chance(60) ? dn : 0);
+        static const int8_t MV[8] = {1, -1, 2, -2, 1, -1, 4, -3};
+        an_clear(t, 32, 0);
+        for (i = 0, k = an_chance(50) ? 1u : 0u; i < n; i++) {
+            fig[i] = x; at[i] = (int32_t)k;
+            x += MV[an_pick(8)];
+            x = x < 2 ? 4 : x > 15 ? 12 : x;
+            k += kind == LD_MELODY ? 1u + an_pick(3) : 2u + an_pick(3);
+        }
+        for (i = 0; i < 2u; i++) {
+            uint32_t j;
+            for (j = 0; j < n; j++) {
+                uint32_t p = (uint32_t)at[j] + i * 16u;
+                int32_t v = fig[j];
+                if (p >= 32u || (j && j + 1u < n && an_chance(12u + (i ? an.chaos / 4u : 0u)))) continue;
+                if (i && j + 1u == n) v = an_chord_tone(2, an_pick(3)) + (v >= dn ? dn : 0);   /* the other end: on the chord there */
+                an_put(&t->step[p], an_note(v, 48), 92u - j * 7u - an_pick(16));
+                an_human(&t->step[p], -1, 3);
+                an_hold(t, p, 4);
+            }
+        }
     }
+    t->p[P_SQNT] = 0;                                /* (QUANTIZE off: the nudges are heard) */
 }
 static void an_snapshot(void)                        /* the seed AUTO grows from, and BACK returns to */
 {
@@ -337,9 +391,9 @@ static void an_balance(track_t *t, uint32_t i)
     if (t->eng_req != ENGI_SKY)
         return;
     if (i == 1u) t->p[P_LEVEL] = (int16_t)(104 - 6);
-    if (i == 3u) t->p[P_LEVEL] = (int16_t)(lead == LD_ARP ? 94 : lead == LD_BOX ? 99 : 104);
+    if (i == 3u) t->p[P_LEVEL] = (int16_t)(lead == LD_ARP ? 102 : lead == LD_BOX ? 102 : 100);
     if (i == 2u) {
-        t->p[P_LEVEL] = (int16_t)114;
+        t->p[P_LEVEL] = (int16_t)101;
         t->p[P_ATK] = (int16_t)clamp(t->p[P_ATK], 0, 98);
     }
 }
@@ -373,14 +427,23 @@ static void an_align(void)
         if (i == 2u) an_pad(t);
         if (i == 3u) an_lead(t, m->lead);
         an_keys(t);
-        t->p[P_DLY] = (int16_t)(i == 0u ? 12 : i == 1u ? 6 : i == 2u ? 40 : 70);
-        t->p[P_REV] = (int16_t)(i == 0u ? 30 : i == 1u ? 18 : i == 2u ? 80 : 70);
+        t->p[P_DLY] = (int16_t)(i == 0u ? 34 : i == 1u ? 0 : i == 2u ? 30 : 84);
+        t->p[P_REV] = (int16_t)(i == 0u ? 74 : i == 1u ? 26 : i == 2u ? 112 : 118);   /* a big dark room: more of it than of the notes */
+        t->p[P_CHOR] = (int16_t)(i == 2u ? 54 : i == 3u ? 40 : 0);
+        if (sound && i == 0u && t->eng_req == ENGI_DRUM) {   /* the kit through a wall: no top, no click, a longer tail */
+            t->p[P_E0 + 2] = 34;
+            t->p[P_E0 + 3] = 78;
+            t->p[P_E0 + 4] = 26;
+        }
         t->p[P_SSWING] = 0;
-        t->p[P_SGATE] = (int16_t)(i == 2u ? 126 : 64);   /* the pad's chords last their bar */
+        t->p[P_SGATE] = (int16_t)(i ? 127 : 64);   /* held notes last until the next */
         if (sound)
             an_balance(t, i);
         load_end(t);
     }
+    song.g[G_RSIZE] = 122;
+    song.g[G_RDAMP] = 88;
+    song.g[G_DFDBK] = 74;
     an_tuning(m->tune);
     an.tmode = (uint8_t)(m->tape - 1u);
     song.g[G_DRREV] = (int16_t)(m->wow * 127 / 100);
@@ -660,7 +723,8 @@ static void an_star_take(uint32_t k)
     load_end(t);
     an.flash_ms = fm1_ms;
     len = (uint32_t)clamp(t->p[P_SLEN], 1, NSTEP);
-    if (!song.playing)                               /* stopped: its first note sounds, long (seq.c seq_audition) */
+    if (song.playing) aud_req = (uint16_t)(0x8000u | (trk_index(t) + 1u));   /* playing: what it holds goes on (seq.c seq_audition) */
+    else                                             /* stopped: its first note sounds, long */
         for (i = 0; i < len; i++)
             if (t->step[i].time == ST_NOTE && t->step[i].n) { aud_req = (uint16_t)(0x8000u | i << 8 | (trk_index(t) + 1u)); break; }
 }
@@ -760,6 +824,7 @@ static void an_oct(void)
     if (chain_busy() && (g < GR_AN_SKY || g == GR_AN_STARS)) { ui_message("STOP TO EDIT"); return; }
     if (g == GR_AN_ALIGN) {
         an_align();
+        if (song.playing) transport_req = 3;         /* long notes: from their start, not from the middle of a silence */
     } else if (g == GR_AN_AUTO) {
         an_back();
     } else if (g == GR_AN_KEYS) {                    /* APPLY: every track into this key and scale */

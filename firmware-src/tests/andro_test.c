@@ -39,13 +39,15 @@ static int align_all(void)
         ok &= trk[1].eng_req == md->b_eng && trk[2].eng_req == md->p_eng && trk[3].eng_req == md->l_eng && trk[0].eng_req == md->t1_eng;
         ok &= song.g[G_BPM] >= md->bpm_lo && song.g[G_BPM] <= md->bpm_hi;
         ok &= all_in_key(an.root, an.scale);
-        for (k = 0; k < 4u; k++)
-            ok &= trk[2].step[k].time == ST_NOTE && trk[2].step[k].n >= 3u;
-        ok &= trk[2].p[P_SLEN] == 4 && trk[2].p[P_SDIV] == 7 && trk[1].p[P_SLEN] == 32 && trk[3].p[P_SLEN] == 32;
+        for (k = 0; k < 4u; k++) {                       /* four chords, one or two bars each, held */
+            uint32_t h = (uint32_t)trk[2].p[P_SLEN] / 4u;
+            ok &= trk[2].step[k * h].time == ST_NOTE && trk[2].step[k * h].n >= 3u && (h == 1u || trk[2].step[k * h + 1u].time == ST_TIE);
+        }
+        ok &= (trk[2].p[P_SLEN] == 4 || trk[2].p[P_SLEN] == 8) && trk[2].p[P_SDIV] == 7 && trk[1].p[P_SLEN] == 32 && trk[3].p[P_SLEN] >= 10;
         ok &= an.seeded;
         if (!ok) { printf("  mood %s\n", md->name); break; }
     }
-    bad += check("ALIGN: every mood writes T1..T4 (engines, tempo range, every note in the key, a chord a bar, seeded)", ok);
+    bad += check("ALIGN: every mood writes T1..T4 (engines, tempo range, every note in the key, four held chords, seeded)", ok);
     an.mood = 0; an_align();
     k = trk[3].eng_req;
     an.mood = 3; an.keep = 1; an_align();

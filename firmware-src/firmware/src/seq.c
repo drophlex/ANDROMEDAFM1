@@ -1083,9 +1083,20 @@ static __attribute__((noinline)) void seq_audition(void)
     track_t *t;
     uint16_t at;
     aud_req = 0;
-    if (song.playing || cin_left || i >= NTRK || idx >= NSTEP)
+    if (cin_left || i >= NTRK || idx >= NSTEP)
         return;
     t = &trk[i];
+    if (song.playing) {                              /* STARS while it plays: the held note goes on, with its new sound */
+        uint32_t k = t->seq_idx, len = t->p[P_SLEN] ? (uint32_t)t->p[P_SLEN] : 1u, n;
+        const step_t *st = seq_steps(t);
+        if (!(r & 0x8000u) || chain.running || k >= len)
+            return;
+        for (n = 0; n < len && st[k].time == ST_TIE; n++)
+            k = (k + len - 1u) % len;
+        if (n && st[k].time == ST_NOTE && st[k].n && !st[k].hit)
+            seq_step(t, &st[k], k, div_samples((uint32_t)t->p[P_SDIV]), SEQ_REP | SEQ_ROLLED);
+        return;
+    }
     at = t->seq_idx;
     t->seq_idx = (uint16_t)idx;
     seq_step(t, &t->step[idx], idx, div_samples(r & 0x8000u ? 7u : 2u), SEQ_ROLLED);
