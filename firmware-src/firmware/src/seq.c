@@ -1079,7 +1079,7 @@ static __attribute__((noinline)) void seq_step(track_t *t, const step_t *s, uint
 static volatile uint16_t aud_req;
 static __attribute__((noinline)) void seq_audition(void)
 {
-    uint32_t r = aud_req, i = (r & 0xFFu) - 1u, idx = r >> 8;
+    uint32_t r = aud_req, i = (r & 0xFFu) - 1u, idx = (r >> 8) & 0x7Fu;   /* (bit 15: ANDROMEDA's STARS, a whole bar) */
     track_t *t;
     uint16_t at;
     aud_req = 0;
@@ -1088,7 +1088,7 @@ static __attribute__((noinline)) void seq_audition(void)
     t = &trk[i];
     at = t->seq_idx;
     t->seq_idx = (uint16_t)idx;
-    seq_step(t, &t->step[idx], idx, div_samples(2), SEQ_ROLLED);
+    seq_step(t, &t->step[idx], idx, div_samples(r & 0x8000u ? 7u : 2u), SEQ_ROLLED);
     t->seq_idx = at;
     t->seq_hold = 0;
     t->rat_left = 0;

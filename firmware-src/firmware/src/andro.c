@@ -4,6 +4,9 @@
  * HOME's pages after MIXER and CLOCK (params.c PAGES, FAM_TRK: HOME taps go round them):
  *   ALIGN       MOOD, KEY, CHAOS, KEEP; OCT+ ALIGN: one of 13 moods writes the four tracks at once, always in key
  *               (T1 a soft beat or a texture, T2 the bass, T3 the pad's chords, T4 bells or a melody), tempo and space
+ *   STARS       the map of the sixty sounds (eng_sky.c): dark left, light right, sustained above, struck below. K1 and K2 go
+ *               to the next star across and down, the selected track (T2..T4) takes its sound while you listen; LIGHT; TUNING of
+ *               the instrument. OCT+: a star nearby
  *   AUTO        AUTO, AMOUNT, ENERGY, EVERY; OCT+ BACK: the music keeps writing itself from YOUR pattern: every few bars
  *               one part changes a little with its own intervals and rhythms (strong beats on the chord), and the parts
  *               fade in and out with ENERGY. BACK returns to what you wrote (the seed)
@@ -46,23 +49,23 @@ typedef struct {
     uint8_t b_eng, b_pre, b_slot;                    /* T2 bass: engine, preset, FM6 bank voice + 1 (0: none) */
     uint8_t p_eng, p_pre, p_slot;                    /* T3 pad */
     uint8_t l_eng, l_pre, l_slot, lead;              /* T4 bells / lead and how it plays */
-    uint8_t tape, wow;                               /* SPACE TAPE mode 1..12, its WOW */
+    uint8_t tape, wow, tune;                         /* SPACE TAPE mode 1..12, its WOW; the tuning (SKY_TUNE) */
 } an_mood_t;
 static const an_mood_t AN_MOODS[] = {
-    /* name      what it is                        bpm      scl beat       prog              T1       bass        pad         lead               tape wow */
-    {"DRIFT",   "FLOATING CLOUDS",       66, 82,  9, BEAT_NONE,   {0, 3, 5, 4},  11, 0,  0, 26, 0,  0, 22, 0,  9, 0, 0, LD_SPARSE, 11, 50},
-    {"TIDAL",   "WARM SOFT PULSE",      84, 98,  3, BEAT_SOFT,   {0, 3, 4, 3},  10, 1,  0, 25, 0,  0, 23, 0, 12, 0, 18, LD_ARP, 9, 40},
-    {"HAZE",    "NOSTALGIC ARPS",   100, 118, 1, BEAT_BREAK, {0, 5, 3, 4},  10, 0,  6, 0, 0,   0, 24, 0,  0, 5, 0, LD_ARP, 9, 55},
-    {"GLASS",   "MUSIC BOX, FROST",        90, 112, 1, BEAT_TICK,   {0, 4, 5, 3},  10, 3,  0, 26, 0,  8, 3, 0, 12, 0, 11, LD_BOX, 7, 30},
-    {"PULSE",   "PULSE DREAMS", 104, 124, 3, BEAT_PULSE4, {0, 6, 3, 4}, 10, 2,  0, 25, 0,  0, 23, 0,  0, 27, 0, LD_MELODY, 8, 45},
-    {"RUST",    "DRONES, MACHINES",   70, 92,  8, BEAT_CLANK,  {0, 1, 0, 6},  10, 3, 12, 0, 3,   9, 3, 0, 12, 0, 32, LD_SPARSE, 11, 70},
-    {"BREATH",  "CHOIRS, SIGHS",           60, 76,  2, BEAT_NONE,   {0, 5, 2, 6},  11, 0,  0, 7, 0,   5, 0, 0,  9, 8, 0, LD_SPARSE, 12, 30},
-    {"LULLABY", "LO-FI LULLABY",  96, 116, 2, BEAT_BREAK,  {0, 5, 3, 4},  10, 1,  0, 26, 0, 12, 0, 23, 12, 0, 19, LD_MELODY, 9, 60},
-    {"ORBIT",   "POLYRHYTHMS",   112, 132, 3, BEAT_IDM,   {0, 4, 6, 3},  10, 2,  0, 25, 0,  2, 2, 0, 12, 0, 11, LD_ARP, 10, 35},
-    {"ABYSS",   "DEEP AND SLOW",           54, 70,  8, BEAT_SLOW,   {0, 6, 5, 1},  10, 1,  0, 26, 0,  9, 7, 0, 12, 0, 10, LD_SPARSE, 11, 65},
-    {"CHROME",  "COLD BOWED METAL",      64, 84, 13, BEAT_CLANK,  {0, 2, 4, 1},  10, 3,  6, 0, 0,   9, 3, 0,  6, 3, 0, LD_SPARSE, 7, 25},
-    {"DAWN",    "SUNRISE",        88, 104, 9, BEAT_SOFT,   {0, 4, 5, 3},  10, 1,  0, 25, 0,  0, 11, 0,  9, 8, 0, LD_ARP, 9, 35},
-    {"STATIC",  "RADIO GHOSTS",       72, 90, 13, BEAT_TICK,   {0, 2, 1, 3},  10, 3,  0, 7, 0,   8, 0, 0,  5, 3, 0, LD_SPARSE, 10, 75},
+    /* name      what it is                        bpm      scl beat       prog              T1       bass        pad         lead               tape wow tuning */
+    {"DRIFT",   "FLOATING CLOUDS",          56,  66,  9, BEAT_NONE,  {0, 3, 0, 3}, 11, 0,  ENGI_SKY, 46, 0,  ENGI_SKY, 0, 0,  ENGI_SKY, 24, 0, LD_SPARSE, 10, 50, 1},
+    {"TIDAL",   "WARM SOFT PULSE",          62,  74,  3, BEAT_SLOW,  {0, 3, 0, 3}, 10, 1,  ENGI_SKY, 47, 0,  ENGI_SKY, 3, 0,  ENGI_SKY, 31, 0, LD_SPARSE, 9, 40, 4},
+    {"HAZE",    "A TUNE BEHIND A WALL",     70,  84,  1, BEAT_SOFT,  {0, 5, 3, 5}, 10, 0,  ENGI_SKY, 49, 0,  ENGI_SKY, 8, 0,  ENGI_SKY, 30, 0, LD_ARP, 5, 60, 4},
+    {"GLASS",   "GLASS, BREATHING",         60,  76,  1, BEAT_NONE,  {0, 2, 0, 2}, 11, 1,  ENGI_SKY, 46, 0,  ENGI_SKY, 17, 0,  ENGI_SKY, 25, 0, LD_BOX, 11, 30, 1},
+    {"PULSE",   "TWO CHORDS, FOR HOURS",    82,  96,  3, BEAT_SLOW,  {0, 3, 0, 5}, 10, 2,  ENGI_SKY, 50, 0,  ENGI_SKY, 7, 0,  ENGI_SKY, 28, 0, LD_ARP, 4, 36, 0},
+    {"RUST",    "MACHINES LEFT ON",    58,  72,  8, BEAT_CLANK, {0, 1, 0, 1}, 10, 3,  ENGI_SKY, 51, 0,  ENGI_SKY, 35, 0,  ENGI_SKY, 29, 0, LD_SPARSE, 12, 64, 5},
+    {"BREATH",  "CHOIRS, SIGHS",            52,  64,  2, BEAT_NONE,  {0, 5, 0, 5}, 11, 0,  ENGI_SKY, 46, 0,  ENGI_SKY, 10, 0,  ENGI_SKY, 27, 0, LD_SPARSE, 10, 54, 1},
+    {"LULLABY", "SMALL, A BIT WORN",        68,  82,  1, BEAT_NONE,  {0, 3, 1, 3}, 11, 1,  ENGI_SKY, 49, 0,  ENGI_SKY, 5, 0,  ENGI_SKY, 58, 0, LD_MELODY, 5, 70, 4},
+    {"ORBIT",   "NEVER LINES UP",           78,  92,  3, BEAT_TICK,  {0, 0, 3, 3}, 10, 2,  ENGI_SKY, 47, 0,  ENGI_SKY, 16, 0,  ENGI_SKY, 28, 0, LD_ARP, 4, 30, 3},
+    {"ABYSS",   "DEEP AND SLOW",            46,  58,  8, BEAT_NONE,  {0, 1, 0, -1}, 11, 0,  ENGI_SKY, 48, 0,  ENGI_SKY, 9, 0,  ENGI_SKY, 26, 0, LD_SPARSE, 12, 60, 2},
+    {"CHROME",  "COLD BOWED METAL",         54,  68, 13, BEAT_NONE,  {0, -1, 0, -1}, 11, 3,  ENGI_SKY, 48, 0,  ENGI_SKY, 36, 0,  ENGI_SKY, 32, 0, LD_SPARSE, 11, 50, 3},
+    {"DAWN",    "SUNRISE",                  62,  76,  9, BEAT_SOFT,  {0, 1, 0, 1}, 10, 1,  ENGI_SKY, 46, 0,  ENGI_SKY, 1, 0,  ENGI_SKY, 24, 0, LD_ARP, 9, 40, 1},
+    {"STATIC",  "FIREFLIES AND RADIO",      56,  70, 13, BEAT_NONE,  {0, 2, 0, 2}, 11, 1,  ENGI_SKY, 51, 0,  ENGI_SKY, 40, 0,  ENGI_SKY, 33, 0, LD_SPARSE, 11, 70, 2},
 };
 #define AN_NMOODS (sizeof AN_MOODS / sizeof AN_MOODS[0])
 static const char *const AN_NOTE[12] = {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"};
@@ -82,12 +85,13 @@ static struct {
     uint8_t kmode, scale, answer;                    /* KEYS (root: above) */
     int8_t drift, haze, bloom, gravity;              /* SKY: 0..100, GRAVITY -100..100 */
     uint8_t tmode, vision, eclipse, freeze;          /* SPACE TAPE mode 0..11, VISION */
+    uint8_t tune;                                    /* STARS: the tuning (SKY_TUNE) */
     int8_t prog[4];                                  /* the chords of the last ALIGN (degrees) */
     uint32_t flash_ms, bars, auto_ms;                /* a flash; bars played with AUTO; the last change */
     uint8_t beat_prev, last_trk, mutes, seeded;
     int8_t pend_root, pend_scale;                    /* SHIFT: the key waiting for the next beat (-1 none) */
     const char *said;                                /* what AUTO / SHIFT did last (the strip) */
-} an = {1, 2, 40, 0, 0, 45, 60, 1, 2, 3, 1, 25, 10, 50, 0, 8, 0, 0, 0, {0, 3, 4, 3}, 0, 0, 0, 0, 0, 0, 0, -1, -1, "READY"};
+} an = {1, 2, 40, 0, 0, 45, 60, 1, 2, 3, 1, 25, 10, 50, 0, 8, 0, 0, 0, 0, {0, 3, 0, 3}, 0, 0, 0, 0, 0, 0, 0, -1, -1, "READY"};
 static void an_apply_fx(void);
 static void an_tape_set(void);
 #define AN_SEED 32u                                  /* the seed: the first 32 steps of each track */
@@ -135,6 +139,7 @@ static int an_melodic(const track_t *t)              /* a track whose notes are 
 #endif
         ;
 }
+static void an_tuning(uint32_t k) { an.tune = (uint8_t)(k % 7u); sky_tune = an.tune; sky_root = (uint8_t)(an.root % 12u); }
 static void an_keys(track_t *t)                      /* a track's key and how its keys play (KEYS MODE) */
 {
     if (!an_melodic(t))
@@ -149,6 +154,11 @@ static void an_sound(track_t *t, uint32_t eng, uint32_t pre, uint32_t slot)
 {
     set_engine_of(t, eng);
     apply_preset_to(t, pre);
+    if (eng == ENGI_SKY) {                           /* a star: its width across the ears, its glide */
+        uint32_t f = SKY_STAR[pre % 60u].fam;
+        t->p[P_SPRD] = (int16_t)(f >= 2u ? 0 : SKY_STAR[pre % 60u].kind == 1u ? 70 : 100);
+        t->p[P_GLIDE] = (int16_t)(f == 3u ? 34 : f == 2u ? 18 : 0);
+    }
     if (eng == ENGI_FM6 && slot)                     /* a bank voice B1..B32 (fm6_poll loads it) */
         t->p[P_E7] = (int16_t)(FM6_OWN + slot);
 }
@@ -317,6 +327,22 @@ static void an_snapshot(void)                        /* the seed AUTO grows from
     }
     an.seeded = 1;
 }
+/* the parts against each other, as the web's mix has them: the pad and the bass in front, the bells behind them, the
+ * noise far back (LEVEL is about 0.45 dB a step) */
+static void an_balance(track_t *t, uint32_t i)
+{
+    uint32_t lead = AN_MOODS[an.mood % AN_NMOODS].lead;
+    if (i == 0u)
+        t->p[P_LEVEL] = (int16_t)(t->eng_req == ENGI_DRUM ? 98 : 76);
+    if (t->eng_req != ENGI_SKY)
+        return;
+    if (i == 1u) t->p[P_LEVEL] = (int16_t)(104 - 6);
+    if (i == 3u) t->p[P_LEVEL] = (int16_t)(lead == LD_ARP ? 94 : lead == LD_BOX ? 99 : 104);
+    if (i == 2u) {
+        t->p[P_LEVEL] = (int16_t)114;
+        t->p[P_ATK] = (int16_t)clamp(t->p[P_ATK], 0, 98);
+    }
+}
 static void an_align(void)
 {
     const an_mood_t *m = &AN_MOODS[an.mood % AN_NMOODS];
@@ -350,8 +376,12 @@ static void an_align(void)
         t->p[P_DLY] = (int16_t)(i == 0u ? 12 : i == 1u ? 6 : i == 2u ? 40 : 70);
         t->p[P_REV] = (int16_t)(i == 0u ? 30 : i == 1u ? 18 : i == 2u ? 80 : 70);
         t->p[P_SSWING] = 0;
+        t->p[P_SGATE] = (int16_t)(i == 2u ? 126 : 64);   /* the pad's chords last their bar */
+        if (sound)
+            an_balance(t, i);
         load_end(t);
     }
+    an_tuning(m->tune);
     an.tmode = (uint8_t)(m->tape - 1u);
     song.g[G_DRREV] = (int16_t)(m->wow * 127 / 100);
     an_tape_set();
@@ -532,6 +562,8 @@ static void an_tape_set(void)
 static void andro_poll(void)
 {
     uint32_t h = an_heard, beat = beat_n;
+    sky_root = (uint8_t)(an.root % 12u);             /* (the tunings count from the key) */
+    sky_tune = an.tune;
     lang_es = (uint8_t)(ui_idle >> 7);               /* LANG (VISION K4), as the settings hold it */
     if (h) {
         an_heard = 0;
@@ -601,8 +633,75 @@ static void andro_poll(void)
         an_energy();
 }
 
+/* ------------------------------------------------------------------ STARS: the map of the sixty sounds --- */
+static track_t *an_star_trk(void)                    /* the track that takes the star: the selected one, T1's beat excepted */
+{
+    return an_melodic(TSEL) || TSEL->eng_req == ENGI_SKY ? TSEL : 0;
+}
+static int32_t an_star_of(const track_t *t) { return t->eng_req == ENGI_SKY ? t->p[P_E0] % 60 : -1; }
+static uint32_t an_star_cur(void) { int32_t k = an_star_of(TSEL); return k >= 0 ? (uint32_t)k : 3u; }
+static void an_star_take(uint32_t k)
+{
+    track_t *t = an_star_trk();
+    int32_t lev, dly, rev;
+    uint32_t i, len;
+    if (!t) { ui_message("PICK T2, T3 OR T4"); return; }
+    if (chain_busy()) { ui_message("STOP TO EDIT"); return; }
+    lev = t->p[P_LEVEL];                             /* the mix stays put: the track's fader and its sends */
+    dly = t->p[P_DLY];
+    rev = t->p[P_REV];
+    load_begin(t, UNDO_SOUND);
+    an_sound(t, ENGI_SKY, k % 60u, 0);
+    t->p[P_LEVEL] = (int16_t)lev;
+    t->p[P_DLY] = (int16_t)dly;
+    t->p[P_REV] = (int16_t)rev;
+    if (trk_index(t) == 2u)                          /* the pad's part: its chords open within their bar */
+        t->p[P_ATK] = (int16_t)clamp(t->p[P_ATK], 0, 98);
+    load_end(t);
+    an.flash_ms = fm1_ms;
+    len = (uint32_t)clamp(t->p[P_SLEN], 1, NSTEP);
+    if (!song.playing)                               /* stopped: its first note sounds, long (seq.c seq_audition) */
+        for (i = 0; i < len; i++)
+            if (t->step[i].time == ST_NOTE && t->step[i].n) { aud_req = (uint16_t)(0x8000u | i << 8 | (trk_index(t) + 1u)); break; }
+}
+static uint32_t an_star_go(uint32_t from, int32_t dx, int32_t dy)   /* the next star that way: near, and not far aside */
+{
+    int32_t x = SKY_POS[from][0], y = SKY_POS[from][1], bd = 1 << 30;
+    uint32_t k, best = from;
+    for (k = 0; k < 60u; k++) {
+        int32_t ex = SKY_POS[k][0] - x, ey = (SKY_POS[k][1] - y) * 5 / 8, along = dx ? ex * dx : ey * dy, side = dx ? ey : ex, d;
+        if (k == from || along <= 0) continue;
+        if (side < 0) side = -side;
+        d = along + side * 3;
+        if (d < bd) { bd = d; best = k; }
+    }
+    return best;
+}
+static uint32_t an_star_near(uint32_t from)          /* one of the five nearest, by chance */
+{
+    uint32_t n = 1u + an_pick(5), best = from, seen = 0, j, k;
+    int32_t lim = 0;
+    for (j = 0; j < n; j++) {
+        int32_t bd = 1 << 30;
+        for (k = 0; k < 60u; k++) {
+            int32_t ex = SKY_POS[k][0] - SKY_POS[from][0], ey = SKY_POS[k][1] - SKY_POS[from][1], d = ex * ex + ey * ey;
+            if (k != from && d > lim && d < bd) { bd = d; best = k; }
+        }
+        lim = bd;
+        seen++;
+    }
+    (void)seen;
+    return best;
+}
+static const char *an_star_family(uint32_t k)
+{
+    static const char *const F[5] = {"", "STRUCK", "GLASS", "BOWED", "CLOUD"};
+    const sky_star_t *q = &SKY_STAR[k % 60u];
+    return q->kind ? F[q->kind % 5u] : q->fam == 0u ? "PAD" : q->fam == 1u ? "VOICES" : q->fam == 2u ? "BASS" : "LEAD";
+}
+
 /* ------------------------------------------------------------------ the pages' knobs and OCT+ --- */
-static int an_page(uint32_t g) { return g >= GR_AN_ALIGN && g <= GR_AN_VISION; }
+static int an_page(uint32_t g) { return g >= GR_AN_ALIGN && g <= GR_AN_STARS; }
 static void an_knob(uint32_t g, uint32_t slot, int32_t steps)
 {
     int32_t one = steps > 0 ? 1 : -1;
@@ -621,6 +720,15 @@ static void an_knob(uint32_t g, uint32_t slot, int32_t steps)
         if (slot == 1u) an.root = (uint8_t)((an.root + 12u + (steps > 0 ? 1u : 11u)) % 12u);
         if (slot == 2u) { uint32_t f = 0, k; for (k = 0; k < 7u; k++) if (AN_FAMILY[k] == an.scale) f = k; an.scale = AN_FAMILY[(f + 7u + (steps > 0 ? 1u : 6u)) % 7u]; }
         if (slot == 3u) an.answer = (uint8_t)an_step(an.answer, one, 0, 1);
+    } else if (g == GR_AN_STARS) {
+        uint32_t k = an_star_cur(), to = k;
+        track_t *t = an_star_trk();
+        if (slot < 2u) {                             /* one star a notch, however fast */
+            to = slot ? an_star_go(k, 0, one) : an_star_go(k, one, 0);
+            if (to != k || !t || t->eng_req != ENGI_SKY) an_star_take(to);
+        }
+        if (slot == 2u && t && t->eng_req == ENGI_SKY) t->p[P_E1] = (int16_t)an_step(t->p[P_E1], steps * 2, 0, 127);
+        if (slot == 3u) an_tuning((uint32_t)an_step(an.tune, one, 0, 6));
     } else if (g == GR_AN_SKY) {
         if (slot == 0u) an.drift = (int8_t)an_step(an.drift, steps * 2, 0, 100);
         if (slot == 1u) an.haze = (int8_t)an_step(an.haze, steps * 2, 0, 100);
@@ -649,7 +757,7 @@ static void an_knob(uint32_t g, uint32_t slot, int32_t steps)
 static void an_oct(void)
 {
     uint32_t g = cur_page()->graph;
-    if (chain_busy() && g < GR_AN_SKY) { ui_message("STOP TO EDIT"); return; }
+    if (chain_busy() && (g < GR_AN_SKY || g == GR_AN_STARS)) { ui_message("STOP TO EDIT"); return; }
     if (g == GR_AN_ALIGN) {
         an_align();
     } else if (g == GR_AN_AUTO) {
@@ -661,6 +769,8 @@ static void an_oct(void)
         for (i = 0; i < NTRK; i++) { an_keys(&trk[i]); load_end(&trk[i]); }
         an.flash_ms = fm1_ms;
         ui_say("KEY ", AN_NOTE[an.root % 12u]);
+    } else if (g == GR_AN_STARS) {
+        an_star_take(an_star_near(an_star_cur()));
     } else if (g == GR_AN_SKY) {
         an.eclipse ^= 1u;
         an_apply_fx();
@@ -679,7 +789,7 @@ static void an_oct(void)
 static const char *an_act_name(void)
 {
     uint32_t g = cur_page()->graph;
-    return g == GR_AN_ALIGN ? "ALIGN" : g == GR_AN_AUTO ? "BACK" : g == GR_AN_KEYS ? "APPLY" : g == GR_AN_SKY ? (an.eclipse ? "RETURN" : "ECLIPSE") :
+    return g == GR_AN_ALIGN ? "ALIGN" : g == GR_AN_STARS ? "NEARBY" : g == GR_AN_AUTO ? "BACK" : g == GR_AN_KEYS ? "APPLY" : g == GR_AN_SKY ? (an.eclipse ? "RETURN" : "ECLIPSE") :
            g == GR_AN_TAPE ? (an.freeze ? "THAW" : "FREEZE") : "NEXT";
 }
 
@@ -803,12 +913,49 @@ static void an_tape_draw(int32_t x0, int32_t y0, int32_t w, int32_t h)   /* the 
             an_line(sx, cy - 6 + j, sx + 4, cy + 6 - j, 1, T_TEXT);
         }
 }
+/* STARS: the sky, the parts' own stars joined (T2 bass, T3 pad, T4), the selected one ringed and named */
+static void an_map(int32_t h)
+{
+    uint16_t faint = ux_mix(cv_bg, T_TEXT, 18), dim = ux_mix(cv_bg, T_TEXT, 62);
+    int32_t w = (int32_t)cv_w, px = -1, py = 0, i, top = 20, hh = h - top - 8, small = h < 90;
+    uint32_t k, cur = an_star_cur(), own = an_star_of(TSEL) >= 0;
+    static const uint8_t ORD[3] = {2, 3, 1};
+#define SX(k) (8 + (int32_t)SKY_POS[k][0] * (w - 16) / 255)
+#define SY(k) (top + (int32_t)SKY_POS[k][1] * hh / 240 - hh / 14)
+    for (i = 0; i < 3; i++)                           /* the lines of a star chart */
+        an_ring(w / 2, -h, h + (i + 1) * h / 3 + 12, 256, 0, 0, 1, faint);
+    for (k = 0; k < 60u; k++) {
+        int32_t tw = (int32_t)((fm1_ms / 220u + k * 37u) & 31u) == 0;   /* now and then one twinkles */
+        cv_rect(SX(k), SY(k), 2, 2, tw ? T_TEXT : dim);
+    }
+    for (i = 0; i < 3; i++) {
+        int32_t s = an_star_of(&trk[ORD[i]]), x, y;
+        if (s < 0) continue;
+        x = SX(s) + 1; y = SY(s) + 1;
+        if (px >= 0) an_line(px, py, x, y, 1, ux_mix(cv_bg, T_THEME, 60));
+        px = x; py = y;
+    }
+    for (i = 1; i < 4; i++) {
+        int32_t s = an_star_of(&trk[i]), pk = song.playing ? trk[i].peak >> 10 : 0;
+        if (s >= 0) an_disc(SX(s) + 1, SY(s) + 1, 2 + (pk > 3 ? 3 : pk), T_THEME);
+    }
+    if (own) an_ring(SX(cur) + 1, SY(cur) + 1, 7, 256, 0, 0, 1, fm1_ms - an.flash_ms < 500u ? T_ACCENT : T_TEXT);
+    cv_text_on(6, 2, &AF_M, own ? SKY_PRESETS[cur].name : an_star_trk() ? "TURN K1 OR K2" : "PICK T2, T3 OR T4", own ? T_TEXT : T_MID, cv_bg);
+    if (own) cv_text_on(w - 6 - text_w(&AF_S, an_star_family(cur)), 5, &AF_S, an_star_family(cur), T_THEME, cv_bg);
+    if (!small) {
+        cv_text_on(6, h - 15, &AF_S, "DARK", T_MID, cv_bg);
+        cv_text_on(w - 6 - text_w(&AF_S, "LIGHT"), h - 15, &AF_S, "LIGHT", T_MID, cv_bg);
+    }
+#undef SX
+#undef SY
+}
 static void an_graph(uint32_t g)
 {
     int32_t h = (int32_t)graph_h(), small = h < 90, vw = small ? 56 : 92, tx = vw + 10;
     uint32_t fl = fm1_ms - an.flash_ms < 700u;
     char b[28];
     const an_mood_t *m = &AN_MOODS[an.mood % AN_NMOODS];
+    if (g == GR_AN_STARS) { an_map(h); return; }
     if (g == GR_AN_VISION) {                          /* the whole strip */
         an_vision(an.vision, 4, 2, (int32_t)cv_w - 8, h - 4);
         if (!small) cv_text_on(6, 4, &AF_S, AN_VIS[an.vision & 3u], T_MID, cv_bg);
@@ -894,6 +1041,17 @@ static void an_columns(uint32_t g)
         fmt_int(v, an.chaos);
         draw_column(2, "CHAOS", v, "%", VAL(2u), an.chaos * 10, ICON_AUTO);
         draw_column(3, "KEEP", AN_KEEP[an.keep & 3u], "", VAL(3u), (int32_t)an.keep * 333, ICON_AUTO);
+    } else if (g == GR_AN_STARS) {
+        uint32_t k = an_star_cur();
+        const track_t *t = an_star_trk();
+        int sky = t && t->eng_req == ENGI_SKY;
+        fmt_int(v, SKY_POS[k][0] * 100 / 255);
+        draw_column(0, "ACROSS", sky ? v : "-", sky ? "%" : "", VAL(0u), sky ? SKY_POS[k][0] * 1000 / 255 : -1, ICON_AUTO);
+        fmt_int(v, SKY_POS[k][1] * 100 / 255);
+        draw_column(1, "DOWN", sky ? v : "-", sky ? "%" : "", VAL(1u), sky ? SKY_POS[k][1] * 1000 / 255 : -1, ICON_AUTO);
+        fmt_int(v, sky ? (uint32_t)(t->p[P_E1] * 100 / 127) : 0u);
+        draw_column(2, "LIGHT", sky ? v : "-", sky ? "%" : "", VAL(2u), sky ? t->p[P_E1] * 1000 / 127 : -1, ICON_AUTO);
+        draw_column(3, "TUNING", SKY_TUNE[an.tune % 7u], "", VAL(3u), (int32_t)an.tune * 1000 / 6, ICON_AUTO);
     } else if (g == GR_AN_AUTO) {
         draw_column(0, "AUTO", an.on ? "ON" : "OFF", "", VAL(0u), an.on ? 1000 : 0, ICON_AUTO);
         fmt_int(v, an.amount);
@@ -934,5 +1092,5 @@ static uint32_t an_sig(void)
     return (uint32_t)an.mood * 3u + an.root * 37u + an.chaos * 101u + an.keep * 1009u + an.on * 7u + an.amount * 17u + an.energy * 131u +
            an.every * 1301u + an.kmode * 13u + an.scale * 19u + an.answer * 23u + (uint32_t)an.drift * 29u + (uint32_t)an.haze * 41u +
            (uint32_t)an.bloom * 43u + (uint32_t)(an.gravity + 100) * 47u + an.tmode * 53u + an.vision * 59u + an.eclipse * 61u + an.freeze * 67u +
-           an.flash_ms + an.auto_ms + an.mutes * 71u + (uint32_t)(an.pend_root + 1) * 73u + an.bars * 79u;
+           an.flash_ms + an.auto_ms + an.mutes * 71u + (uint32_t)(an.pend_root + 1) * 73u + an.bars * 79u + an.tune * 83u + (uint32_t)(an_star_of(TSEL) + 1) * 89u + (uint32_t)TSEL->p[P_E1] * 97u;
 }

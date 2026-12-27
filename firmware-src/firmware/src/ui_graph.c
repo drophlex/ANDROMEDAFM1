@@ -2343,6 +2343,7 @@ static void draw_graph(void)
         case GR_AN_SKY:
         case GR_AN_TAPE:
         case GR_AN_VISION:
+        case GR_AN_STARS:
             cv_oy = 0;
             an_graph(pg->graph);
             break;

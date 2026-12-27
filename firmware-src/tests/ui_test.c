@@ -2959,6 +2959,8 @@ static int test_product_ux(void)
     }
     press(B_HOME);                                     /* ANDROMEDA: on to ALIGN AUTO KEYS SKY, then HOME */
     ok &= str_eq(cur_page()->title, "ALIGN");
+    press(B_HOME);
+    ok &= str_eq(cur_page()->title, "STARS");
     press(B_HOME); press(B_HOME); press(B_HOME);
     ok &= str_eq(cur_page()->title, "SKY");
     press(B_HOME); press(B_HOME);                      /* ANDROMEDA: SPACE TAPE, VISION */
@@ -4137,7 +4139,7 @@ static int test_quick_layers(void)
     }
     btn_up(B_EDIT); frame();
     bad += check("  the first 13 engines in PRESETS order have their white keys from F3 (ADPCM, the 14th, only with ENG; never DIGITAL)",
-                 ok && a == LY_INIT && LY_INIT == NENG_SHOWN - FELUCCA_ADPCM);
+                 ok && a == LY_INIT && LY_INIT == NENG_SHOWN - FELUCCA_ADPCM - 1u);
     set_engine_of(TSEL, 0);
     lay_combo(B_EDIT, white(eng_rank(3))); key_up(white(eng_rank(3))); frame();
     turn(EN_K2, 1);
@@ -5129,13 +5131,14 @@ static int test_fm4_retired(void)
     }
     bad += check("PRESETS KNOB 2: the engines in order, DIGITAL skipped, back to the first",
                  seen == all && TSEL->eng_req == 0u && eng_step(0, 1) == ENGI_FM6 && eng_step(ENGI_FM6, 1) == 2u &&
-                 eng_step(ENGI_FM6, -1) == 0u && eng_step(0, -1) == (FELUCCA_ADPCM ? ENGI_ADPCM : ENGI_DRUM));
+                 eng_step(ENGI_FM6, -1) == 0u && eng_step(0, -1) == ENGI_SKY);
     {   /* the display order (engines.c ENGINE_ORDER): every engine one can pick once; the PRESETS list follows it */
         static const char *const ORDER[] = {"ANALOG", "FM6", "PHASE", "LOFI", "SAMPLE", "VOICE", "TRIO", "WHEEL", "GRAIN",
                                             "PHYS", "NOISE", "SLICE", "DRUM",
 #if FELUCCA_ADPCM
                                             "ADPCM",
 #endif
+                                            "ANDRO",
         };
         uint32_t last = 0xFFu, r = 0, n = 0;
         ok = NENG_SHOWN == NELEM(ORDER);
@@ -9674,7 +9677,7 @@ static int test_home_tracks(void)
     bad += check("1.3 HOME > TRACKS: K1..K4 edit the selected track (HOME's four), ALGORITHM moves the selected row", ok);
     press(B_HOME); ok = !ui.home && cur_page()->graph == GR_TRK;
     press(B_HOME); ok &= !ui.home && str_eq(cur_page()->title, "CLOCK");
-    press(B_HOME); press(B_HOME); press(B_HOME); press(B_HOME); press(B_HOME); press(B_HOME);   /* (ANDROMEDA's six pages) */
+    press(B_HOME); press(B_HOME); press(B_HOME); press(B_HOME); press(B_HOME); press(B_HOME); press(B_HOME);   /* (ANDROMEDA's seven pages) */
     press(B_HOME); ok &= ui.home;
     frame();
     ok &= tr_px(3 + 22, tr_y(3) + 1) == T_THEME;

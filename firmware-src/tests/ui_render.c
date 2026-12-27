@@ -688,10 +688,12 @@ static void write_ppm(const char *dir, const char *pal, const char *name)
 
 /* ------------------------------------------------------------------ the screens --- */
 static void pal(uint32_t p) { settings.palette = p; palette_set(p); }
+static int es_all;                               /* the Spanish round: every screen of it */
 static void state(void)                          /* a playing song with steps on every track */
 {
     uint32_t i;
     ui_power_on();
+    lang_es = (uint8_t)es_all;
     seq_fill = 0;                                /* (1.5.5: GLO's FILL, held in layer_glo_fill only; */
     eu.on = 0;                                   /* SEQ TOOLS' EUCLID, open in layer_seq_euclid*) */
     if (large_on) ui_prefs |= PREF_LARGE;
@@ -803,7 +805,7 @@ enum { S_HOME, S_HOME_IDLE, S_MESSAGE, S_MESSAGE_KEY, S_MESSAGE_NOFILE, S_PRESET
        S_DETAIL, S_DETAIL_PLAYING, S_DETAIL_REST, S_DETAIL_DRUM, S_ROLL_MARKS, S_DRUM_MARKS, S_HELP_DETAIL,
        S_DETAIL_COND, S_DETAIL_FILL, S_AUTO_COND, S_GLO_FILL, S_SEQ_EUCLID, S_SEQ_EUCLID_DRUM, S_SEQ_EUCLID_64,
        S_MENU_SELECT, S_PROJECT_ERASE, S_CONFIRM_ERASE_PROJ, S_TOOLS_CLEAN, S_CONFIRM_CLEAN,
-       S_MENU_MIDI_TRACK, S_MENU_MIDI_TCH_UNUSED, S_MENU_MIDI_AUTO, S_HOME_TRACKS_MIDI, S_MIXER_MIDI, S_EDIT_PHASE_FOLD, S_AN_ALIGN, S_AN_AUTO, S_AN_KEYS, S_AN_SKY, S_AN_TAPE, S_AN_VIS_CYM, S_AN_VIS_HARM, S_AN_VIS_ATTR, S_AN_VIS_ORR, S_AN_HOME, S_AN_ECLIPSE, S_COUNT };
+       S_MENU_MIDI_TRACK, S_MENU_MIDI_TCH_UNUSED, S_MENU_MIDI_AUTO, S_HOME_TRACKS_MIDI, S_MIXER_MIDI, S_EDIT_PHASE_FOLD, S_AN_ALIGN, S_AN_AUTO, S_AN_KEYS, S_AN_SKY, S_AN_TAPE, S_AN_VIS_CYM, S_AN_VIS_HARM, S_AN_VIS_ATTR, S_AN_VIS_ORR, S_AN_HOME, S_AN_ECLIPSE, S_AN_STARS, S_AN_STARS2, S_AN_STARS_ES, S_COUNT };
 static const char *const S_NAME[S_COUNT] = {"home", "home_idle", "message", "message_key", "message_nofile", "presets", "presets_nofav", "user",
     "phrases", "project", "tools", "song_empty", "song", "step", "auto_steps", "auto_add_chance", "automation", "drum",
     "drum_hand", "drum_cym", "mixer", "mixer_from_home", "mixer_pan", "env", "env_dest", "lfo", "mod", "fx", "slicer", "dly", "scl", "chord", "chord_wide", "chord_off", "chord_kit", "arp",
@@ -834,7 +836,7 @@ static const char *const S_NAME[S_COUNT] = {"home", "home_idle", "message", "mes
     "detail_cond", "detail_fill", "auto_cond", "layer_glo_fill", "layer_seq_euclid", "layer_seq_euclid_drum",
     "layer_seq_euclid_64",
     "menu_select", "project_erase", "confirm_erase_project", "tools_clean", "confirm_clean",
-    "menu_midi_track", "menu_midi_channels_unused", "menu_midi_auto_select", "home_tracks_midi", "mixer_midi", "edit_phase_fold", "an_align", "an_auto", "an_keys", "an_sky", "an_tape", "an_vision_cymatics", "an_vision_harmonograph", "an_vision_attractor", "an_vision_orrery", "an_home", "an_eclipse"};
+    "menu_midi_track", "menu_midi_channels_unused", "menu_midi_auto_select", "home_tracks_midi", "mixer_midi", "edit_phase_fold", "an_align", "an_auto", "an_keys", "an_sky", "an_tape", "an_vision_cymatics", "an_vision_harmonograph", "an_vision_attractor", "an_vision_orrery", "an_home", "an_eclipse", "an_stars", "an_stars2", "an_stars_es"};
 
 /* the STEP page's piano roll (ui_graph.c graph_roll) on track 1, stopped unless said: an empty pattern; ACID in
  * A minor; POLY chords (Am7 F C G, tied); a line with ties, slides and accents in C major; LEN 32 on its second
@@ -1266,6 +1268,9 @@ static void setup(int s)
     case S_AN_VIS_ATTR: an.vision = 2; go_title_page("VISION"); break;
     case S_AN_VIS_ORR: an.vision = 3; go_title_page("VISION"); break;
     case S_AN_HOME: go_home(); break;
+    case S_AN_STARS: an.mood = 1; an_align(); song.sel = 2; go_title_page("STARS"); break;
+    case S_AN_STARS2: an.mood = 3; an_align(); song.sel = 3; go_title_page("STARS"); an_star_take(33); break;
+    case S_AN_STARS_ES: an.mood = 5; an_align(); song.sel = 1; lang_es = 1; go_title_page("STARS"); break;
     case S_AN_ECLIPSE: an.eclipse = 1; an_apply_fx(); go_title_page("SKY"); break;
     case S_EDIT_PHASE_FOLD: eng(2); TSEL->p[P_E7] = 80; go_title("EDIT 2"); ui.hot_col = 3; ui.hot_t = 30; break;   /* 1.5.5 FOLD (#104) */
     case S_ALG1: case S_ALG2: case S_ALG3: case S_ALG4: case S_ALG5: case S_ALG6: case S_ALG7: case S_ALG8:
@@ -2429,6 +2434,7 @@ int main(int argc, char **argv)
                     continue;
                 snprintf(name, sizeof name, "ES_%s/%s", UI_PALETTES[p].name, S_NAME[s]);
                 cur_name = name;
+                es_all = 1;
                 setup((int)s);
                 pal(p);
                 lang_es = 1;
@@ -2436,6 +2442,7 @@ int main(int argc, char **argv)
                 lint();
                 if (p == UI_GREY_INDEX) write_ppm(out, "ES_GREY", S_NAME[s]);
                 lang_es = 0;
+                es_all = 0;
             }
         }
         fprintf(rep, "LANG ES (GREY, COSMOS): %u lint findings\n", nfind - n0);

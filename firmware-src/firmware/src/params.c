@@ -82,6 +82,7 @@ static const char *const N_ENGNAME[] = {"ANALOG", FELUCCA_FM4 ? "DIGITAL" : "-",
 #if FELUCCA_ADPCM
                                              "ADPCM",
 #endif
+                                             "ANDRO",
 };
 
 static const char *const N_SLOT[] = {"A", "B", "C", "D", 0};   /* G_SLOT 1..4 (F_INT: the names split its range) */
@@ -450,7 +451,7 @@ enum { SC_TRACK, SC_GLOBAL, SC_ENGINE, SC_STEP, SC_TRK };   /* SC_TRK: the TRACK
 enum { GR_NONE, GR_ADSR, GR_LFO, GR_STEPS, GR_ARP, GR_SCALE, GR_FX, GR_ROLL, GR_BROWSE, GR_SLOTS, GR_USER, GR_TRK,
        GR_SLCR, GR_MOD, GR_PATS, GR_SONG, GR_TOOLS, GR_CHORD, GR_SLICES, GR_EVENTS,
        GR_FMOP, GR_FMOP2, GR_FMENV, GR_INS,
-       GR_AN_ALIGN, GR_AN_AUTO, GR_AN_KEYS, GR_AN_SKY, GR_AN_TAPE, GR_AN_VISION };   /* ANDROMEDA (andro.c) */   /* (GR_STEPS: SEQ TOOLS' knobs; GR_FMOP..: FM6's operator pages, ui_fm6op.c) */
+       GR_AN_ALIGN, GR_AN_AUTO, GR_AN_KEYS, GR_AN_SKY, GR_AN_TAPE, GR_AN_VISION, GR_AN_STARS };   /* ANDROMEDA (andro.c) */   /* (GR_STEPS: SEQ TOOLS' knobs; GR_FMOP..: FM6's operator pages, ui_fm6op.c) */
 
 typedef struct {
     const char *title;
@@ -516,6 +517,7 @@ static const page_t PAGES[] = {
     {"CLOCK", FAM_TRK, SC_GLOBAL, GR_NONE, {G_BPM, G_SWING, G_CLOCK, 0xFF}},
     /* ANDROMEDA (andro.c): HOME's taps go on to these, after CLOCK */
     {"ALIGN", FAM_TRK, SC_GLOBAL, GR_AN_ALIGN, {0xFF, 0xFF, 0xFF, 0xFF}},      /* a mood: the four tracks written at once */
+    {"STARS", FAM_TRK, SC_GLOBAL, GR_AN_STARS, {0xFF, 0xFF, 0xFF, 0xFF}},      /* the map of the sixty sounds */
     {"AUTO", FAM_TRK, SC_GLOBAL, GR_AN_AUTO, {0xFF, 0xFF, 0xFF, 0xFF}},        /* the music keeps writing itself from yours */
     {"KEYS", FAM_TRK, SC_GLOBAL, GR_AN_KEYS, {0xFF, 0xFF, 0xFF, 0xFF}},        /* RAW / SNAP / SHIFT: the keys move the key */
     {"SKY", FAM_TRK, SC_GLOBAL, GR_AN_SKY, {0xFF, 0xFF, 0xFF, 0xFF}},          /* DRIFT HAZE BLOOM GRAVITY; OCT+ ECLIPSE */

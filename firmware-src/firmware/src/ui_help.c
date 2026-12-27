@@ -56,6 +56,7 @@ static const struct { const char *title, *hint; } HELP_PAGE[] = {
     {"MIXER", "[K4]MUTE[ALGO]TRACK[HOME]CLOCK"},
     {"CLOCK", "[SELECT]TEMPO[GLO]HOLD: TAP"},
     {"ALIGN", "[K1]MOOD[OCT+]ALIGN"},                 /* ANDROMEDA (andro.c) */
+    {"STARS", "[K1]ACROSS[K2]DOWN[OCT+]NEARBY"},
     {"AUTO", "[K1]AUTO[K3]ENERGY[OCT+]BACK"},
     {"KEYS", "[K1]RAW SNAP SHIFT[OCT+]APPLY"},
     {"SKY", "[K1-4]MACROS[OCT+]ECLIPSE"},

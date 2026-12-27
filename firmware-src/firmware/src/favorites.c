@@ -17,6 +17,12 @@ static uint8_t *fav_bit(uint32_t engine, uint32_t preset, uint8_t *mask)   /* th
         *mask = (uint8_t)(1u << (preset % 8u));
         return &favorites.factory[engine][preset / 8u];
     }
+#ifdef ENGI_SKY
+    if (engine == ENGI_SKY && preset < 64u) {        /* ANDROMEDA's sixty: 8 bytes SLICE's row (two presets) never used */
+        *mask = (uint8_t)(1u << (preset % 8u));
+        return &favorites.factory[13][8u + preset / 8u];
+    }
+#endif
 #if FELUCCA_ADPCM
     if (engine == ENGI_ADPCM && preset < 8u) {
         *mask = (uint8_t)(1u << preset);

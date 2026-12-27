@@ -174,9 +174,9 @@ static int select_page(void)
     ok = title_is("MIXER");
     turn(EN_SELECT, 1);
     ok &= title_is("CLOCK");
-    turn(EN_SELECT, 1);                                 /* ANDROMEDA: ALIGN AUTO KEYS SKY SPACE TAPE VISION after CLOCK */
+    turn(EN_SELECT, 1);                                 /* ANDROMEDA: ALIGN STARS AUTO KEYS SKY SPACE TAPE VISION after CLOCK */
     ok &= title_is("ALIGN");
-    turn(EN_SELECT, 3);
+    turn(EN_SELECT, 4);
     ok &= title_is("SKY");
     turn(EN_SELECT, 2);
     ok &= title_is("VISION");
@@ -184,7 +184,7 @@ static int select_page(void)
     ok &= ui.home;
     turn(EN_SELECT, -1);
     ok &= title_is("VISION");
-    turn(EN_SELECT, -6);
+    turn(EN_SELECT, -7);
     ok &= title_is("CLOCK");
     b0 = song.g[G_BPM];
     turn(EN_K1, 1);

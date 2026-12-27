@@ -296,7 +296,9 @@ if [ -f build/gen/felucca_tables.h ]; then
     $CC -O1 -w -Ibuild/gen -Ifirmware/src -o "$OUT/ui155_test" tests/ui155_test.c -lm
     run "1.5.5 fixes and UI: PAN +-100, AUTOMATION KNOB 3, SELECT PAGE, OCT- on the press (1.5.6), PROJECT ERASE, CLEAN INIT" "$OUT/ui155_test"
     $CC -O1 -w -Ibuild/gen -Ifirmware/src -o "$OUT/andro_test" tests/andro_test.c -lm
-    run "ANDROMEDA: ALIGN (13 moods, every note in key), SHIFT (the nearest scale, on the beat), AUTO (variations from the seed, BACK), SKY, SPACE TAPE" "$OUT/andro_test"
+    $CC -O2 -w -Ibuild/gen -Ifirmware/src -o "$OUT/sky_test" tests/sky_test.c -lm
+    run "ANDROMEDA engine: the sixty stars sound, end, are in tune, no DC, no clipping; the tunings; cost" "$OUT/sky_test"
+    run "ANDROMEDA: ALIGN (13 moods, every note in key), STARS (all sixty reached, the selected track takes one), SHIFT (the nearest scale, on the beat), AUTO (variations from the seed, BACK), SKY, SPACE TAPE" "$OUT/andro_test"
     $CC -O1 -w -Ibuild/gen -Ifirmware/src -o "$OUT/v156_test" tests/v156_test.c -lm
     run "1.5.6: the matrix's VEL / TIME (#213), DRUM kits DEEP TIGHT PERC (#216), LEDS INV LO / HI (#212), SELECT MODW / VEL (#84)" "$OUT/v156_test"
     $CC -O1 -w -Ibuild/gen -Ifirmware/src -o "$OUT/v16_test" tests/v16_test.c -lm

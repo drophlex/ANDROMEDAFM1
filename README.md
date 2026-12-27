@@ -11,13 +11,13 @@ Dark Funk Durcal design · Created at <b>Polaris Sound Lab</b>, Mérida, Yucatá
 <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=drophlex%40gmail.com&item_name=Support%20ANDROMEDA&currency_code=USD&no_shipping=1"><b>♥ Donate</b></a>
 </p>
 
-<p align="center"><img src="docs/images/fm1_pages.png" width="760" alt="ANDROMEDA on the FM-1: ALIGN, AUTO, KEYS, SKY, SPACE TAPE, VISION"></p>
+<p align="center"><img src="docs/images/fm1_pages.png" width="760" alt="ANDROMEDA on the FM-1: ALIGN, STARS, AUTO, SKY, SPACE TAPE, VISION"></p>
 
 **English** · [Español](#español)
 
-> **★ Like it? Rate it on [The Firmware Hub](https://thefirmwarehub.com/firmware/andromeda/)** – one click, and it helps other FM-1 players find it. Its native Vibe is in the **VIBE Box Challenge**: [vote 19–26 December](https://thefirmwarehub.com/lab/#contest).
+> **★ Like it? Rate it on [The Firmware Hub](https://thefirmwarehub.com/firmware/andromeda/)** – one click, and it helps other FM-1 players find it. Its native Vibe is in the **VIBE Box Challenge**: [vote 28 December – 10 January](https://thefirmwarehub.com/lab/#contest).
 >
-> **★ ¿Te gusta? Califícalo en [The Firmware Hub](https://thefirmwarehub.com/firmware/andromeda/)** – un clic, y ayuda a que otros lo encuentren. Su versión Vibe participa en el **VIBE Box Challenge**: [vota del 19 al 26 de diciembre](https://thefirmwarehub.com/lab/#contest).
+> **★ ¿Te gusta? Califícalo en [The Firmware Hub](https://thefirmwarehub.com/firmware/andromeda/)** – un clic, y ayuda a que otros lo encuentren. Su versión Vibe participa en el **VIBE Box Challenge**: [vota del 28 de diciembre al 10 de enero](https://thefirmwarehub.com/lab/#contest).
 
 ## ⚡ Quick guide
 
@@ -38,16 +38,23 @@ Dark Funk Durcal design · Created at <b>Polaris Sound Lab</b>, Mérida, Yucatá
 
 ANDROMEDA turns the FM-1 into an ambient instrument that always sounds good and keeps playing by itself. It is
 [Felucca 1.8.2](https://github.com/hugelton/Felucca) (GPL-3.0, Hügelton Instruments) with every sound and feature kept, plus
-six pages after HOME › MIXER › CLOCK (press **HOME** to go through them; **OCT+** is each page's action):
+seven pages after HOME › MIXER › CLOCK (press **HOME** to go through them; **OCT+** is each page's action):
 
 | Page | Knobs | OCT+ |
 |---|---|---|
 | **ALIGN** | MOOD (13: DRIFT, TIDAL, HAZE, GLASS, PULSE, RUST, BREATH, LULLABY, ORBIT, ABYSS, CHROME, DAWN, STATIC) · KEY · CHAOS · KEEP | **ALIGN**: the four tracks written at once — a soft beat or a texture, the bass, the pad's chords, bells or a melody — with tempo, echo and space. Always in key. |
+| **STARS** | K1 across the sky · K2 down · LIGHT · TUNING (7) | **NEARBY**: another star close to this one. Sixty sounds laid out as a star map, eight constellations; you hear each one as you reach it. It changes the track you have selected. |
 | **AUTO** | AUTO · AMOUNT · ENERGY · EVERY (2/4/8 bars) | **BACK** to your pattern. AUTO keeps the music growing from *your* pattern: every few bars one part changes a little with its own intervals and rhythms (strong beats on the chord) and the parts fade in and out with ENERGY. |
 | **KEYS** | MODE (RAW / SNAP / SHIFT) · KEY · SCALE · ANSWER | **APPLY** the key to every track. SHIFT: play a note outside the scale and the whole song moves to the nearest scale on the next beat. ANSWER: the bells answer what you play. |
 | **SKY** | DRIFT · HAZE · BLOOM · GRAVITY | **ECLIPSE**: the beat sinks into the echoes (again: it returns). |
 | **SPACE TAPE** | MODE 1–12 (three heads, spring) · RATE · INTENSITY · WOW | **FREEZE** |
 | **VISION** | K1 CYMATICS · HARMONOGRAPH · ATTRACTOR · ORRERY · K4 **LANG** (EN / ES) | next vision |
+
+**The ANDRO engine.** The sixty stars are the sounds of [ANDROMEDA 2 on the web](https://drophlex.github.io/ANDROMEDA/), rebuilt for
+the FM-1: soft pads, choirs, glass, bells and small percussion, melodies, basses, bowed metal and clouds, all slow, warm and a
+little out of tune with each other. Seven tunings, from equal temperament to pure and stretched ones. It is lighter than on a computer
+(four tracks, eight voices, fewer layers per note), and every parameter is on the knobs like in any other engine: STAR, LIGHT,
+COLOR, DRIFT, AIR, WIDE, OPEN, SUB.
 
 Also: 6 new ambient sounds on ANALOG (POLAR PAD, PWM DREAM, GLASS PAD, WARM PULSE, SUB GRAVITY, DREAM SAW), a 32-voice FM bank
 (FM6 SLOT B1–B32), the COSMOS colours (MENU › COLOR), a harmonograph on HOME and at power-on.
@@ -55,7 +62,7 @@ Also: 6 new ambient sounds on ANALOG (POLAR PAD, PWM DREAM, GLASS PAD, WARM PULS
 ## Build it
 
 The firmware is built by GitHub Actions ([`.github/workflows/build.yml`](.github/workflows/build.yml)) on every change: the
-JieLi toolchain, three files of the AC79 SDK, `firmware-src/build.sh --release 1.8.2-an2 --identity FM-1_905`, the host tests
+JieLi toolchain, three files of the AC79 SDK, `firmware-src/build.sh --release 1.8.2-an4 --identity FM-1_905`, the host tests
 (`firmware-src/tests/run_tests.sh`, with ANDROMEDA's own `tests/andro_test.c`), then the installer
 (`tools/make_installer.py`) and a Release. See [`firmware-src/BUILDING.md`](firmware-src/BUILDING.md) to build it yourself.
 
@@ -73,10 +80,13 @@ JieLi toolchain, three files of the AC79 SDK, `firmware-src/build.sh --release 1
 ## Español
 
 **ANDROMEDA** convierte el FM-1 en un instrumento ambient que siempre suena bien y sigue tocando solo. Conserva todos los sonidos
-y funciones de Felucca 1.8.2 y agrega seis páginas después de HOME › MIXER › CLOCK (presiona **HOME** para recorrerlas; **OCT+**
+y funciones de Felucca 1.8.2 y agrega siete páginas después de HOME › MIXER › CLOCK (presiona **HOME** para recorrerlas; **OCT+**
 es la acción de cada página):
 
 - **ALIGN**: elige un estado (13) y **OCT+**: escribe las cuatro pistas a la vez, siempre en tono.
+- **STARS**: sesenta sonidos acomodados como un mapa de estrellas. **K1** te mueve a los lados, **K2** arriba y abajo, **K3** da luz y
+  **K4** elige entre siete afinaciones; **OCT+** salta a una estrella cercana. Cada sonido se escucha al llegar y se queda en la pista
+  seleccionada. Son los sonidos de ANDROMEDA 2 de la web, rehechos para el FM-1 (cuatro pistas, ocho voces).
 - **AUTO**: la música sigue creciendo a partir de *tu* patrón; ENERGY decide cuántas partes suenan; **OCT+** vuelve a tu patrón.
 - **KEYS**: RAW / SNAP / SHIFT. Con SHIFT, si tocas una nota fuera de la escala, toda la canción pasa a la escala más cercana
   en el siguiente tiempo. ANSWER: las campanas contestan lo que tocas.

@@ -154,9 +154,32 @@ static int lang(void)
     return bad;
 }
 
+/* STARS: every star can be reached with K1 and K2 from any other; the selected track takes it (T1's beat does not); NEARBY moves */
+static int stars(void)
+{
+    int bad = 0, ok = 1;
+    uint32_t k, n, seen = 0, i;
+    uint8_t in[60] = {1}, q[60] = {0};
+    for (n = 1, i = 0; i < n; i++) {
+        uint32_t to[4] = {an_star_go(q[i], 1, 0), an_star_go(q[i], -1, 0), an_star_go(q[i], 0, 1), an_star_go(q[i], 0, -1)};
+        for (k = 0; k < 4u; k++) if (!in[to[k]]) { in[to[k]] = 1; q[n++] = (uint8_t)to[k]; }
+    }
+    for (k = 0; k < 60u; k++) { seen += in[k]; if (!in[k]) printf("  not reached: %s\n", SKY_PRESETS[k].name); }
+    bad += check("STARS: K1 and K2 reach every one of the sixty", seen == 60u);
+    an.mood = 1; an_align(); go_title("STARS");
+    song.sel = 2; k = an_star_cur(); an_knob(GR_AN_STARS, 0, 1);
+    ok = trk[2].eng_req == ENGI_SKY && trk[2].p[P_E0] != (int16_t)k && trk[2].preset == trk[2].p[P_E0] && SKY_POS[trk[2].p[P_E0]][0] > SKY_POS[k][0];
+    n = trk[2].p[P_E0]; an_oct(); ok &= trk[2].p[P_E0] != (int16_t)n;
+    song.sel = 0; i = trk[0].eng_req; an_knob(GR_AN_STARS, 0, 1); ok &= trk[0].eng_req == i;
+    an_knob(GR_AN_STARS, 3, 1); ok &= sky_tune == an.tune && sky_root == an.root % 12u;
+    bad += check("  the selected track takes the star, OCT+ one nearby; the beat keeps its kit; TUNING reaches the engine", ok);
+    an_align(); { int16_t a = trk[1].p[P_LEVEL], b = trk[2].p[P_LEVEL], c = trk[3].p[P_LEVEL]; an_align(); an_align(); song.sel = 2; an_knob(GR_AN_STARS, 0, 1);
+        bad += check("  the mix stays put: ALIGN again and another star leave the levels", a == trk[1].p[P_LEVEL] && b == trk[2].p[P_LEVEL] && c == trk[3].p[P_LEVEL]); }
+    return bad;
+}
 int main(void)
 {
-    int bad = align_all() + shift() + autov() + sky_tape() + lang();
+    int bad = align_all() + stars() + shift() + autov() + sky_tape() + lang();
     printf("%s\n", bad ? "ANDROMEDA TEST FAILED" : "andromeda tests passed");
     return bad != 0;
 }
