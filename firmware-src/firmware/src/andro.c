@@ -457,6 +457,24 @@ static void an_align(void)
     ui_say("ALIGNED ", m->name);
 }
 
+/* power-on with no music kept (main.c: autosave_boot found none): a piece already written, on the ALIGN page, so the
+ * first press of PLAY sounds. Stored music is never touched: this runs only when there is none */
+static void andro_first_run(void)
+{
+    uint32_t i;
+    if (song.playing || chain_busy())
+        return;
+    an_align();                                      /* (TIDAL in D, the state's own defaults) */
+    for (i = 0; i < NPAGES && PAGES[i].graph != GR_AN_ALIGN; i++)
+        ;
+    if (i < NPAGES) {
+        ui.home = 0;
+        ui.page = (uint8_t)i;
+        page_entered();
+    }
+    ui_message("PRESS PLAY");
+}
+
 /* ------------------------------------------------------------------ AUTO --- */
 static uint32_t an_bar_chord_note(uint32_t bar, uint32_t pick)   /* a note of the pad's chord playing at that bar */
 {

@@ -101,6 +101,7 @@ static void boot_leds(void)
 static void fm1_main(void)
 {
     uint32_t ms;
+    int fresh;                                          /* a clean power-on with no music kept: andro_first_run */
 #if FELUCCA_CPU2
     uint8_t c1_told = 0;                                /* 2ND CORE MISREAD shown (and ON cleared) */
 #endif
@@ -155,7 +156,7 @@ static void fm1_main(void)
         panel_setup();                        /* OCT- + OCT+ held at power-on */
         settings_save();
     }
-    autosave_boot(boot_clean);                /* (1.2) the last session's music, under the splash */
+    fresh = !autosave_boot(boot_clean) && boot_clean && !(ui_prefs & PREF_RESTORE_OFF);   /* (1.2) the last session's music, under the splash */
     if (boot_clean && !(ui_prefs & PREF_ANIM_OFF)) {   /* ANDROMEDA: the harmonograph splash (ui_draw.c), bounded:
                                                 * at most 700 frames even if the ms tick stood still */
         uint32_t t0 = fm1_ms, t = 0, frames = 0;
@@ -175,6 +176,8 @@ static void fm1_main(void)
             fm1_delay_ms(10);
             master_poll();
         }
+    if (fresh)
+        andro_first_run();                     /* nothing kept: a piece ready to PLAY (andro.c) */
     kb_boot_hold = 0;
     lcd_fill(0, 0, 240, 240, T_BG);
     scrn.idle = fm1_ms;                        /* (MENU > SCREEN OFF: from here) */

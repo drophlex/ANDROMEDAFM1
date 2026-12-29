@@ -57,6 +57,22 @@ static int align_all(void)
     return bad;
 }
 
+static int first_run(void)
+{
+    int ok;
+    uint32_t t = song.g[G_BPM];
+    an.mood = 1; an.keep = 0; an.root = 2; an.chaos = 40;
+    song.playing = 1;
+    andro_first_run();                                  /* playing: nothing changes */
+    ok = song.g[G_BPM] == (int16_t)t;
+    song.playing = 0;
+    ui.home = 1;
+    andro_first_run();
+    ok &= !ui.home && cur_page()->graph == GR_AN_ALIGN && str_eq(ui.msg, "PRESS PLAY") && !song.playing && an.seeded &&
+          trk[2].step[0].time == ST_NOTE && trk[2].step[0].n >= 3u && all_in_key(an.root, an.scale);
+    return check("FIRST RUN: no music kept: a piece written, on ALIGN, PRESS PLAY; while playing: nothing", ok);
+}
+
 static int shift(void)
 {
     int bad = 0, ok;
@@ -181,7 +197,7 @@ static int stars(void)
 }
 int main(void)
 {
-    int bad = align_all() + stars() + shift() + autov() + sky_tape() + lang();
+    int bad = align_all() + first_run() + stars() + shift() + autov() + sky_tape() + lang();
     printf("%s\n", bad ? "ANDROMEDA TEST FAILED" : "andromeda tests passed");
     return bad != 0;
 }

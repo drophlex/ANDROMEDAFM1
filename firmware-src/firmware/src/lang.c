@@ -329,6 +329,7 @@ static const lang_pair_t LANG_ES[] = {
     {"POLYRHYTHMS", "POLIRRITMOS"},
     {"PRESETS", "SONIDOS"},
     {"PRESS", "PULSA"},
+    {"PRESS PLAY", "PULSA PLAY"},
     {"PROJECT", "PROYECTO"},
     {"PROJECT A ERASED", "PROYECTO A BORRADO"},
     {"PULSE DREAMS", "SUENOS DE PULSO"},
