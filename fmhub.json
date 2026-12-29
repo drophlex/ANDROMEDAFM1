@@ -1,7 +1,8 @@
 {
-  "what": "Ambient music that writes itself. Pick one of 13 moods and ALIGN builds a whole 4-track piece, always in key; AUTO keeps it growing from your own notes. A three-head SPACE TAPE echo with spring, SKY macros with ECLIPSE, and visions drawn live from the sound: cymatics, harmonograph, attractor, orrery",
+  "what": "A generative ambient synth with four tracks of pads, bells, bass and soft beats. Choose from 13 moods, create evolving music that stays in key, and play along through tape echo. Explore 60 sounds arranged as a star map.",
   "author": "Polaris Sound Lab",
   "kinds": [
+    "synth",
     "groove"
   ],
   "video": "https://drophlex.github.io/ANDROMEDA/fm1/andromeda-fm1-demo.mp4",
